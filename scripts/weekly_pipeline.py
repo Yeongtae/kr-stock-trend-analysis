@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an append-only weekly KOSPI200/KOSDAQ150 history.
+"""Build weekly history from daily KOSPI/KOSDAQ market-cap universes.
 
 The script intentionally uses only the Python standard library so it can run
 from the bundled desktop runtime without a package installation step.
@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
-import gzip
 import html
 import json
 import re
@@ -19,8 +18,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from threading import Lock
-from urllib.parse import quote, urlencode
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 
@@ -31,12 +29,11 @@ EXPORT_DIR = ROOT / "exports"
 DB_PATH = ROOT / "stock_history.db"
 SCHEMA_PATH = ROOT / "schema.sql"
 UA = "Mozilla/5.0 (Codex weekly stock history)"
-CONSTITUENT_CACHE_MAX_DAYS = 7
-CONSTITUENT_SOURCES = {
-    "KOSPI200": ("https://m.namu.moe/w/KOSPI200", 200),
-    "KOSDAQ150": ("https://m.namu.moe/w/KOSDAQ150", 150),
+MARKET_CAP_UNIVERSES = {
+    "KOSPI200": {"market": "KOSPI", "count": 200, "sosok": "0"},
+    "KOSDAQ150": {"market": "KOSDAQ", "count": 150, "sosok": "1"},
 }
-KRX_INDEX_CODES = {"KOSPI200": ("1028", "0102"), "KOSDAQ150": ("2203", "0202")}
+MARKET_CAP_PAGE_SIZE = 100
 
 
 def fetch_bytes(url: str, data: bytes | None = None, headers: dict[str, str] | None = None) -> bytes:
@@ -66,191 +63,191 @@ def parse_float(value) -> float:
     return float(str(value).replace(",", ""))
 
 
-def parse_constituents(url: str, count: int) -> tuple[str, list[dict]]:
-    source = fetch_text(url)
-    section_pos = source.index("구성 종목")
-    marker_match = re.search(r"20\d{2}년\s*\d{1,2}월\s*\d{1,2}일 기준", source[section_pos:])
-    if not marker_match:
-        raise RuntimeError(f"구성종목 기준일을 찾지 못했습니다: {url}")
-    marker = marker_match.group(0)
-    marker_pos = section_pos + marker_match.start()
-    table_end = source.index("</table>", marker_pos)
-    table = source[marker_pos:table_end]
-    as_of = re.search(r"(20\d{2})년\s*(\d{1,2})월\s*(\d{1,2})일 기준", marker).groups()
-    snapshot_date = f"{as_of[0]}-{int(as_of[1]):02d}-{int(as_of[2]):02d}"
-    pattern = re.compile(r"<td[^>]*>.*?<strong>(\d+)</strong>.*?<strong>(.*?)</strong>", re.S)
-    rows = []
-    for match in pattern.finditer(table):
-        name = html.unescape(re.sub(r"<[^>]+>", "", match.group(2))).strip()
-        if name and not name.isdigit():
-            rows.append({"rank": int(match.group(1)), "name": name})
-    rows = sorted(rows, key=lambda row: row["rank"])[:count]
-    if len(rows) != count:
-        raise RuntimeError(f"구성종목 추출 수가 예상과 다릅니다: {url} {len(rows)}/{count}")
-    return snapshot_date, rows
+def parse_market_cap(value) -> int:
+    normalized = str(value or "").replace(",", "").strip()
+    if not normalized.isdigit():
+        raise ValueError(f"시가총액 값을 읽을 수 없습니다: {value!r}")
+    return int(normalized)
 
 
-def fetch_krx_constituents(universe: str, end_date: dt.date) -> tuple[str, list[dict]]:
-    """Read the KRX Indices constituent table using its page's current OTP route."""
-    index_code, upmid_code = KRX_INDEX_CODES[universe]
-    base = "https://index.krx.co.kr"
-    page = (base + "/contents/MKD/03/0304/03040101/MKD03040101T3.jsp?"
-            + urlencode({"idxCd": index_code, "upmidCd": upmid_code}))
-    headers = {"User-Agent": "Mozilla/5.0", "Referer": page}
-    source = fetch_text(page, headers=headers)
-    match = re.search(r'<form[^>]+data-bld="([^"]+)"', source)
-    if not match:
-        raise RuntimeError(f"KRX 구성종목 조회 경로를 찾지 못했습니다: {universe}")
-    bld = match.group(1)
-    for offset in range(8):
-        trade_date = end_date - dt.timedelta(days=offset)
-        day = trade_date.strftime("%Y%m%d")
-        otp_url = base + "/contents/COM/GenerateOTP.jspx?" + urlencode({"bld": bld, "name": "form"})
-        code = fetch_text(otp_url, headers=headers).strip()
-        if not code:
-            raise RuntimeError(f"KRX OTP 발급 실패: {universe}")
-        body = urlencode({"ind_tp_cd": index_code[0], "idx_ind_cd": index_code[1:],
-                          "idx_id": "", "lang": "ko", "compst_isu_tp": "1",
-                          "schdate": day, "fromdate": day, "todate": day, "code": code}).encode()
-        payload = fetch_json(base + "/contents/IDX/99/IDX99000001.jspx", body,
-                             {**headers, "X-Requested-With": "XMLHttpRequest"})
-        items = payload.get("output", [])
-        if not items:
-            continue
-        expected = (200, 201) if universe == "KOSPI200" else (150,)
-        if len(items) not in expected:
-            raise RuntimeError(f"KRX 구성종목 수 오류: {universe} {len(items)}")
-        rows = [{"rank": rank, "name": item["isu_nm"].strip(),
-                 "code": item["isu_cd"].strip(), "snapshot_date": trade_date.isoformat()}
-                for rank, item in enumerate(items, 1)]
-        if (len({row["code"] for row in rows}) != len(rows)
-                or len({row["name"] for row in rows}) != len(rows)
-                or any(not re.fullmatch(r"[0-9A-Z]{6}", row["code"]) or not row["name"] for row in rows)):
-            raise RuntimeError(f"KRX 구성종목 코드/종목명 검증 실패: {universe}")
-        return trade_date.isoformat(), rows
-    raise RuntimeError(f"KRX 최근 8일 구성종목 데이터 없음: {universe}")
+def validate_universe_snapshot(universes: dict[str, list[dict]], require_market_cap: bool = True) -> None:
+    for universe, config in MARKET_CAP_UNIVERSES.items():
+        rows = universes[universe]
+        expected = config["count"]
+        if len(rows) != expected:
+            raise ValueError(f"{universe}: 종목 수가 {len(rows)}/{expected}입니다.")
+        if [row.get("rank") for row in rows] != list(range(1, expected + 1)):
+            raise ValueError(f"{universe}: 순위가 연속되지 않습니다.")
+        codes = [row.get("code", "") for row in rows]
+        names = [row.get("name", "") for row in rows]
+        if (len(set(codes)) != expected or len(set(names)) != expected
+                or any(not re.fullmatch(r"[0-9A-Z]{6}", code or "") for code in codes)
+                or any(not name for name in names)):
+            raise ValueError(f"{universe}: 종목 코드·이름 검증에 실패했습니다.")
+        if require_market_cap:
+            market_values = [parse_market_cap(row.get("market_value")) for row in rows]
+            close_prices = [parse_market_cap(row.get("close_price")) for row in rows]
+            if any(value <= 0 for value in market_values) or any(value <= 0 for value in close_prices):
+                raise ValueError(f"{universe}: 시가총액 또는 종가가 비어 있거나 0 이하입니다.")
+            if market_values != sorted(market_values, reverse=True):
+                raise ValueError(f"{universe}: 시가총액 순위가 내림차순이 아닙니다.")
+            snapshot_dates = {row.get("snapshot_date") for row in rows}
+            if len(snapshot_dates) != 1:
+                raise ValueError(f"{universe}: 스냅샷 기준일이 서로 다릅니다.")
 
 
-def load_cached_constituents(end_date: dt.date) -> tuple[dict[str, list[dict]], dict]:
-    """Use a recent live collection, without refreshing its age on reuse."""
-    candidates = sorted(RAW_DIR.glob("*/constituents.json"), reverse=True)
-    for path in candidates:
-        try:
-            collected_date = dt.date.fromisoformat(path.parent.name)
-            age = (end_date - collected_date).days
-            if not 0 <= age <= CONSTITUENT_CACHE_MAX_DAYS:
+def fetch_market_cap_universe(universe: str, end_date: dt.date) -> tuple[list[dict], dict]:
+    config = MARKET_CAP_UNIVERSES[universe]
+    market = config["market"]
+    target_count = config["count"]
+    by_code = {}
+    source_order = 0
+    latest_quote_date = None
+    observed_statuses = set()
+
+    # Naver pages contain up to 100 ranked shares. Fetch one extra unique row
+    # so a repeated row at a page boundary cannot leave the target count short.
+    for page in range(1, 6):
+        url = ("https://m.stock.naver.com/api/stocks/marketValue/" + market + "?"
+               + urlencode({"page": page, "pageSize": MARKET_CAP_PAGE_SIZE}))
+        payload = fetch_json(url, headers={"Referer": "https://m.stock.naver.com/"})
+        stocks = payload.get("stocks", [])
+        if not isinstance(stocks, list) or not stocks:
+            break
+        for item in stocks:
+            if item.get("stockEndType") != "stock":
                 continue
-            source_path = path.parent / "constituent_source.json"
-            if source_path.exists() and json.loads(source_path.read_text(encoding="utf-8")).get("kind") == "cached":
-                continue
-            universes = json.loads(path.read_text(encoding="utf-8"))
-            repaired = {}
-            snapshot_dates = {}
-            for universe, (_, expected_count) in CONSTITUENT_SOURCES.items():
-                rows = universes[universe]
-                allowed_counts = (200, 201) if universe == "KOSPI200" else (expected_count,)
-                if len(rows) not in allowed_counts:
-                    raise ValueError(f"{universe}: {len(rows)}/{expected_count}")
-                expected_count = len(rows)
-                ranks = [row["rank"] for row in rows]
-                names = [row["name"] for row in rows]
-                if ranks != list(range(1, expected_count + 1)) or len(set(names)) != expected_count:
-                    raise ValueError(f"{universe}: invalid names or ranks")
-                codes = [row["code"] for row in rows]
-                duplicate_codes = {code for code in codes if codes.count(code) > 1}
-                for row in rows:
-                    if row["code"] in duplicate_codes or not re.fullmatch(r"[0-9A-Z]{6}", row["code"]):
-                        _, code = autocomplete_code(row["name"])
-                        if not code:
-                            raise ValueError(f"{universe}: code lookup failed for {row['name']}")
-                        # The autocomplete must match the full company name.
-                        if code != row["code"]:
-                            repaired[row["name"]] = {"old": row["code"], "new": code}
-                        row["code"] = code
-                if len({row["code"] for row in rows}) != expected_count:
-                    raise ValueError(f"{universe}: duplicate codes remain")
-                dates = {row["snapshot_date"] for row in rows}
-                if len(dates) != 1 or dt.date.fromisoformat(next(iter(dates))) > end_date:
-                    raise ValueError(f"{universe}: invalid snapshot date")
-                snapshot_date = next(iter(dates))
-                snapshot_dates[universe] = snapshot_date
-            return universes, {"kind": "cached", "path": str(path.relative_to(ROOT)),
-                               "collected_date": collected_date.isoformat(), "collection_age_days": age,
-                               "snapshot_dates": snapshot_dates,
-                               "age_days": {universe: (end_date - dt.date.fromisoformat(snapshot_date)).days
-                                            for universe, snapshot_date in snapshot_dates.items()},
-                               "code_repairs": repaired}
-        except (KeyError, TypeError, ValueError, json.JSONDecodeError):
-            continue
-    raise RuntimeError(f"최근 {CONSTITUENT_CACHE_MAX_DAYS}일 내 직접 수집한 검증 가능한 구성종목 스냅샷이 없습니다.")
+            status = str(item.get("marketStatus", "")).upper()
+            observed_statuses.add(status or "UNKNOWN")
+            if status == "OPEN":
+                raise RuntimeError(
+                    f"{market} 시장이 열려 있어 종가 시가총액을 확정할 수 없습니다. "
+                    "장 종료 후 다시 실행하세요."
+                )
+            code = str(item.get("itemCode", "")).strip()
+            name = str(item.get("stockName", "")).strip()
+            if item.get("sosok") != config["sosok"]:
+                raise RuntimeError(f"{market} 응답에 다른 시장 종목이 섞였습니다: {code} {name}")
+            if not re.fullmatch(r"[0-9A-Z]{6}", code) or not name:
+                raise RuntimeError(f"{market} 응답의 종목 코드·이름이 올바르지 않습니다: {item!r}")
+            market_value = parse_market_cap(item.get("marketValue"))
+            close_price = parse_market_cap(item.get("closePrice"))
+            traded_at = item.get("localTradedAt")
+            try:
+                quote_date = dt.datetime.fromisoformat(traded_at).date()
+            except (TypeError, ValueError):
+                raise RuntimeError(f"{market} 종가 기준일을 읽을 수 없습니다: {traded_at!r}")
+            if quote_date > end_date:
+                raise RuntimeError(
+                    f"{market} 시가총액 자료 기준일({quote_date})이 실행 종료일({end_date})보다 늦습니다."
+                )
+            latest_quote_date = max(latest_quote_date, quote_date) if latest_quote_date else quote_date
+            row = {
+                "code": code,
+                "name": name,
+                "market_value": market_value,
+                "close_price": close_price,
+                "quote_date": quote_date.isoformat(),
+                "source_order": source_order,
+            }
+            source_order += 1
+            previous = by_code.get(code)
+            if previous and (previous["name"] != name or previous["market_value"] != market_value):
+                raise RuntimeError(f"{market} 페이지 간 중복 종목의 데이터가 다릅니다: {code}")
+            if not previous:
+                by_code[code] = row
+        if len(by_code) >= target_count + 1:
+            break
+
+    if "UNKNOWN" in observed_statuses or not observed_statuses:
+        raise RuntimeError(f"{market} 응답의 장 상태를 확인할 수 없습니다.")
+    if not latest_quote_date or latest_quote_date > end_date:
+        raise RuntimeError(f"{market} 종가 시가총액 기준일을 확인할 수 없습니다.")
+    if len(by_code) < target_count:
+        raise RuntimeError(f"{market} 시가총액 순위 종목이 부족합니다: {len(by_code)}/{target_count}")
+
+    ranked = sorted(by_code.values(), key=lambda row: (-row["market_value"], row["source_order"]))[:target_count]
+    rows = [
+        {key: value for key, value in row.items() if key != "source_order"}
+        | {"rank": rank, "snapshot_date": latest_quote_date.isoformat()}
+        for rank, row in enumerate(ranked, 1)
+    ]
+    return rows, {
+        "market": market,
+        "source_url": "https://m.stock.naver.com/api/stocks/marketValue/" + market,
+        "total_rows_received": len(by_code),
+        "market_statuses": sorted(observed_statuses),
+        "market_data_date": latest_quote_date.isoformat(),
+    }
+
+
+def write_json_atomic(path: Path, payload) -> None:
+    temporary_path = path.with_suffix(path.suffix + ".tmp")
+    temporary_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    temporary_path.replace(path)
 
 
 def load_constituents(end_date: dt.date) -> tuple[dict[str, list[dict]], dict]:
-    krx_error = None
-    try:
-        krx = {universe: fetch_krx_constituents(universe, end_date)
-               for universe in KRX_INDEX_CODES}
-        return ({universe: rows for universe, (_, rows) in krx.items()},
-                {"kind": "krx", "urls": {universe: "https://index.krx.co.kr/contents/MKD/03/0304/03040101/MKD03040101T3.jsp"
-                                          for universe in KRX_INDEX_CODES},
-                 "snapshot_dates": {universe: date for universe, (date, _) in krx.items()}})
-    except Exception as exc:
-        krx_error = exc
-    try:
-        parsed = {universe: parse_constituents(url, count)
-                  for universe, (url, count) in CONSTITUENT_SOURCES.items()}
-    except Exception as exc:
-        universes, source = load_cached_constituents(end_date)
-        source["live_error"] = {"krx": str(krx_error), "namu": str(exc)}
-        return universes, source
-    universes = map_codes({universe: rows for universe, (_, rows) in parsed.items()})
-    for universe, rows in universes.items():
-        for row in rows:
-            row["snapshot_date"] = parsed[universe][0]
-    return universes, {
-        "kind": "namu",
-        "urls": {universe: url for universe, (url, _) in CONSTITUENT_SOURCES.items()},
-        "snapshot_dates": {universe: snapshot_date for universe, (snapshot_date, _) in parsed.items()},
-        "krx_error": str(krx_error),
+    raw_dir = RAW_DIR / end_date.isoformat()
+    constituents_path = raw_dir / "constituents.json"
+    source_path = raw_dir / "constituent_source.json"
+    if constituents_path.exists() and source_path.exists():
+        try:
+            cached_source = json.loads(source_path.read_text(encoding="utf-8"))
+            cached_universes = json.loads(constituents_path.read_text(encoding="utf-8"))
+            if (cached_source.get("kind") == "naver_market_cap"
+                    and cached_source.get("request_date") == end_date.isoformat()):
+                validate_universe_snapshot(cached_universes)
+                market_data_date = dt.date.fromisoformat(cached_source["market_data_date"])
+                if market_data_date > end_date:
+                    raise ValueError("저장된 시가총액 스냅샷 기준일이 실행 종료일보다 늦습니다.")
+                if any(row.get("snapshot_date") != cached_source.get("market_data_date")
+                       for rows in cached_universes.values() for row in rows):
+                    raise ValueError("저장된 시가총액 스냅샷 날짜가 일치하지 않습니다.")
+                return cached_universes, {**cached_source, "cache_reused": True}
+            if end_date < dt.date.today():
+                # Preserve the saved membership for an old run. Current quotes
+                # cannot reconstruct that date's market-cap ranking safely.
+                if cached_source.get("kind") in {"krx", "namu", "cached", "legacy_saved_snapshot"}:
+                    return cached_universes, {**cached_source, "legacy_saved_snapshot": True}
+        except (AttributeError, OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
+            if end_date < dt.date.today():
+                raise RuntimeError(f"{end_date}에 저장된 종목 스냅샷이 손상되어 과거 유니버스를 복원할 수 없습니다.")
+
+    if end_date < dt.date.today():
+        raise RuntimeError(
+            f"{end_date}의 종가 시가총액 스냅샷이 없습니다. 현재 시가총액으로 과거 상위 종목을 대신하지 않습니다."
+        )
+    if end_date > dt.date.today():
+        raise RuntimeError("미래 날짜의 종가 시가총액 스냅샷은 만들 수 없습니다.")
+
+    universes = {}
+    universe_sources = {}
+    for universe in MARKET_CAP_UNIVERSES:
+        rows, source = fetch_market_cap_universe(universe, end_date)
+        universes[universe] = rows
+        universe_sources[universe] = source
+    validate_universe_snapshot(universes)
+    market_data_dates = {source["market_data_date"] for source in universe_sources.values()}
+    if len(market_data_dates) != 1:
+        raise RuntimeError(f"KOSPI와 KOSDAQ 시가총액 기준일이 서로 다릅니다: {sorted(market_data_dates)}")
+
+    source = {
+        "kind": "naver_market_cap",
+        "request_date": end_date.isoformat(),
+        "market_data_date": next(iter(market_data_dates)),
+        "snapshot_dates": {universe: rows[0]["snapshot_date"] for universe, rows in universes.items()},
+        "market_cap_unit": "KRW million",
+        "universe_sizes": {universe: len(rows) for universe, rows in universes.items()},
+        "sources": universe_sources,
+        "cache_reused": False,
     }
-
-
-def load_stock_master() -> dict[str, str]:
-    compressed = fetch_bytes("https://github.com/FinanceData/stock_master/raw/master/stock_master.csv.gz")
-    text = gzip.decompress(compressed).decode("utf-8-sig")
-    return {row["Name"]: row["Symbol"] for row in csv.DictReader(text.splitlines())}
-
-
-def autocomplete_code(name: str) -> tuple[str, str | None]:
-    url = "https://m.stock.naver.com/front-api/search/autoComplete?" + urlencode(
-        {"query": name, "target": "stock,index,marketindicator,coin,ipo"}
-    )
-    try:
-        payload = fetch_json(url)
-        items = [item for item in payload.get("result", {}).get("items", [])
-                 if item.get("category") == "stock" and item.get("name") == name]
-        return name, items[0].get("code") if items else None
-    except Exception:
-        return name, None
-
-
-def map_codes(universes: dict[str, list[dict]]) -> dict[str, list[dict]]:
-    master = load_stock_master()
-    all_names = {row["name"] for rows in universes.values() for row in rows}
-    missing = [name for name in all_names if name not in master]
-    with ThreadPoolExecutor(max_workers=16) as executor:
-        futures = [executor.submit(autocomplete_code, name) for name in missing]
-        for future in as_completed(futures):
-            name, code = future.result()
-            if code:
-                master[name] = code
-    unmapped = sorted(name for name in all_names if name not in master)
-    if unmapped:
-        raise RuntimeError("종목코드 매핑 실패: " + ", ".join(unmapped))
-    return {
-        universe: [{**row, "code": master[row["name"]]} for row in rows]
-        for universe, rows in universes.items()
-    }
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    # Save the confirmed daily universe before analysis starts so a retry on
+    # the same date cannot silently pick a different set of companies.
+    write_json_atomic(constituents_path, universes)
+    write_json_atomic(source_path, source)
+    return universes, source
 
 
 def fetch_price_history(code: str, start_date: dt.date, end_date: dt.date) -> tuple[str, list[dict], str | None]:
@@ -530,11 +527,14 @@ def main():
     all_codes = sorted({row["code"] for row in universes["KOSPI200"] + universes["KOSDAQ150"]})
     prices, price_errors = fetch_prices(all_codes, week_start, end_date)
 
-    weekly_returns = build_return_rows(universes, prices, "weekly", week_start, end_date, None)
     all_trade_dates = sorted({row["trade_date"] for rows in prices.values() for row in rows if row["trade_date"] <= end_date.isoformat()})
     if len(all_trade_dates) < 5:
         raise RuntimeError("최근 5거래일을 확인할 가격 데이터가 부족합니다.")
     flow_end_date = dt.date.fromisoformat(all_trade_dates[-1])
+    # Before the first session of a new week, use the latest trading week's
+    # prices so the MA60 report still has a valid weekly window.
+    week_start = flow_end_date - dt.timedelta(days=flow_end_date.weekday())
+    weekly_returns = build_return_rows(universes, prices, "weekly", week_start, end_date, None)
     recent5_start_date = dt.date.fromisoformat(all_trade_dates[-5])
     recent2_start_date = dt.date.fromisoformat(all_trade_dates[-2])
     recent3_start_date = dt.date.fromisoformat(all_trade_dates[-3])
@@ -566,8 +566,10 @@ def main():
                 flow_sources[key] = source_label
                 flow_rows.extend(build_flow_rows(payload, universe, investor, member_codes, period_type))
     flow_ranks = flow_rankings(flow_rows)
+    universe_method = ("기존 저장 지수 구성종목 스냅샷" if constituent_source.get("legacy_saved_snapshot")
+                       else "종가 시가총액 상위 유니버스")
     source_note = ("모든 투자자 수급은 KRX MDCSTAT02401_OUT 기준(당일/최근5/최근2/최근3); "
-                   f"Naver prices + 구성종목 스냅샷 ({constituent_source['kind']})")
+                   f"Naver prices + {universe_method} ({constituent_source['kind']})")
 
     raw_dir.joinpath("constituents.json").write_text(json.dumps(universes, ensure_ascii=False, indent=2), encoding="utf-8")
     raw_dir.joinpath("constituent_source.json").write_text(json.dumps(constituent_source, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -614,9 +616,8 @@ def main():
     pair_index = f"""<!doctype html><html lang='ko'><meta charset='utf-8'><title>오늘·최근 3거래일 리포트 묶음</title>
 <style>body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:28px;background:#f7f8fa;color:#20242a}}main{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}}section{{background:white;padding:18px;border:1px solid #e1e5ea;border-radius:12px}}h1{{margin-bottom:6px}}p{{color:#69727d}}a{{display:block;margin:12px 0;color:#1769aa}}</style>
 <h1>수급·돌파 후보 리포트 ({end_date.isoformat()})</h1><p>당일 기준과 최근 3거래일 기준으로 나눈 두 묶음</p>
-<p>구성종목 출처: {html.escape(constituent_source['kind'])} · 최종 직접 수집일:
-{html.escape(constituent_source.get('collected_date', run_id))} · 원본 기준일:
-{html.escape(snapshot_dates_label)}
+<p>종목 유니버스: {html.escape(universe_method)} · 출처: {html.escape(constituent_source['kind'])} · 기준일:
+{html.escape(constituent_source.get('market_data_date', snapshot_dates_label))}
 · 상세: raw/{run_id}/constituent_source.json</p><main>
 <section><h2>당일 데이터</h2><a href='daily-summary.html'>당일 수급 리포트</a><a href='recommended-stocks-today.html'>당일 추천종목</a></section>
 <section><h2>최근 3거래일 데이터</h2><a href='recent3-summary.html'>최근 3거래일 수급 리포트 (KRX exact window)</a><a href='ma60-candidates.html'>60일선 후보</a><a href='recommended-stocks.html'>추천종목</a></section>
