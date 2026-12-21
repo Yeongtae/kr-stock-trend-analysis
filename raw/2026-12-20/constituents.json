@@ -1,0 +1,3156 @@
+{
+  "KOSPI200": [
+    {
+      "code": "005930",
+      "name": "삼성전자",
+      "market_value": 10394683,
+      "close_price": 177800,
+      "quote_date": "2026-12-18",
+      "rank": 1,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "market_value": 8651221,
+      "close_price": 1224000,
+      "quote_date": "2026-12-18",
+      "rank": 2,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "005935",
+      "name": "삼성전자우",
+      "market_value": 1217197,
+      "close_price": 151700,
+      "quote_date": "2026-12-18",
+      "rank": 3,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "402340",
+      "name": "SK스퀘어",
+      "market_value": 940618,
+      "close_price": 713000,
+      "quote_date": "2026-12-18",
+      "rank": 4,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "373220",
+      "name": "LG에너지솔루션",
+      "market_value": 822510,
+      "close_price": 351500,
+      "quote_date": "2026-12-18",
+      "rank": 5,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "009150",
+      "name": "삼성전기",
+      "market_value": 731998,
+      "close_price": 980000,
+      "quote_date": "2026-12-18",
+      "rank": 6,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "207940",
+      "name": "삼성바이오로직스",
+      "market_value": 670627,
+      "close_price": 1381000,
+      "quote_date": "2026-12-18",
+      "rank": 7,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "005380",
+      "name": "현대차",
+      "market_value": 558516,
+      "close_price": 274500,
+      "quote_date": "2026-12-18",
+      "rank": 8,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "032830",
+      "name": "삼성생명",
+      "market_value": 530000,
+      "close_price": 265000,
+      "quote_date": "2026-12-18",
+      "rank": 9,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "105560",
+      "name": "KB금융",
+      "market_value": 490178,
+      "close_price": 138200,
+      "quote_date": "2026-12-18",
+      "rank": 10,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "068270",
+      "name": "셀트리온",
+      "market_value": 489793,
+      "close_price": 211000,
+      "quote_date": "2026-12-18",
+      "rank": 11,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "028260",
+      "name": "삼성물산",
+      "market_value": 480827,
+      "close_price": 296500,
+      "quote_date": "2026-12-18",
+      "rank": 12,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "034730",
+      "name": "SK",
+      "market_value": 386439,
+      "close_price": 533000,
+      "quote_date": "2026-12-18",
+      "rank": 13,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "055550",
+      "name": "신한지주",
+      "market_value": 384680,
+      "close_price": 83100,
+      "quote_date": "2026-12-18",
+      "rank": 14,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "000270",
+      "name": "기아",
+      "market_value": 377139,
+      "close_price": 96600,
+      "quote_date": "2026-12-18",
+      "rank": 15,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "012330",
+      "name": "현대모비스",
+      "market_value": 372755,
+      "close_price": 415000,
+      "quote_date": "2026-12-18",
+      "rank": 16,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "006400",
+      "name": "삼성SDI",
+      "market_value": 363481,
+      "close_price": 470500,
+      "quote_date": "2026-12-18",
+      "rank": 17,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "market_value": 327967,
+      "close_price": 51200,
+      "quote_date": "2026-12-18",
+      "rank": 18,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "012450",
+      "name": "한화에어로스페이스",
+      "market_value": 325365,
+      "close_price": 631000,
+      "quote_date": "2026-12-18",
+      "rank": 19,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "086790",
+      "name": "하나금융지주",
+      "market_value": 293033,
+      "close_price": 108900,
+      "quote_date": "2026-12-18",
+      "rank": 20,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "329180",
+      "name": "HD현대중공업",
+      "market_value": 292842,
+      "close_price": 279000,
+      "quote_date": "2026-12-18",
+      "rank": 21,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "066570",
+      "name": "LG전자",
+      "market_value": 263873,
+      "close_price": 162000,
+      "quote_date": "2026-12-18",
+      "rank": 22,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "000810",
+      "name": "삼성화재",
+      "market_value": 254044,
+      "close_price": 569000,
+      "quote_date": "2026-12-18",
+      "rank": 23,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "035420",
+      "name": "NAVER",
+      "market_value": 239142,
+      "close_price": 150700,
+      "quote_date": "2026-12-18",
+      "rank": 24,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "010120",
+      "name": "LS ELECTRIC",
+      "market_value": 233100,
+      "close_price": 155400,
+      "quote_date": "2026-12-18",
+      "rank": 25,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "018260",
+      "name": "삼성에스디에스",
+      "market_value": 221301,
+      "close_price": 286000,
+      "quote_date": "2026-12-18",
+      "rank": 26,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "005490",
+      "name": "POSCO홀딩스",
+      "market_value": 217914,
+      "close_price": 275000,
+      "quote_date": "2026-12-18",
+      "rank": 27,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "316140",
+      "name": "우리금융지주",
+      "market_value": 214388,
+      "close_price": 29100,
+      "quote_date": "2026-12-18",
+      "rank": 28,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "011200",
+      "name": "HMM",
+      "market_value": 214115,
+      "close_price": 22700,
+      "quote_date": "2026-12-18",
+      "rank": 29,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "138040",
+      "name": "메리츠금융지주",
+      "market_value": 212029,
+      "close_price": 126700,
+      "quote_date": "2026-12-18",
+      "rank": 30,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "298040",
+      "name": "효성중공업",
+      "market_value": 205140,
+      "close_price": 2200000,
+      "quote_date": "2026-12-18",
+      "rank": 31,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "010130",
+      "name": "고려아연",
+      "market_value": 204973,
+      "close_price": 982000,
+      "quote_date": "2026-12-18",
+      "rank": 32,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "267260",
+      "name": "HD현대일렉트릭",
+      "market_value": 199701,
+      "close_price": 554000,
+      "quote_date": "2026-12-18",
+      "rank": 33,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "051910",
+      "name": "LG화학",
+      "market_value": 189893,
+      "close_price": 269000,
+      "quote_date": "2026-12-18",
+      "rank": 34,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "009540",
+      "name": "HD한국조선해양",
+      "market_value": 180118,
+      "close_price": 254500,
+      "quote_date": "2026-12-18",
+      "rank": 35,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "015760",
+      "name": "한국전력",
+      "market_value": 169158,
+      "close_price": 26350,
+      "quote_date": "2026-12-18",
+      "rank": 36,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "042700",
+      "name": "한미반도체",
+      "market_value": 169084,
+      "close_price": 177400,
+      "quote_date": "2026-12-18",
+      "rank": 37,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "033780",
+      "name": "KT&G",
+      "market_value": 167654,
+      "close_price": 161500,
+      "quote_date": "2026-12-18",
+      "rank": 38,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "042660",
+      "name": "한화오션",
+      "market_value": 166995,
+      "close_price": 54500,
+      "quote_date": "2026-12-18",
+      "rank": 39,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "086280",
+      "name": "현대글로비스",
+      "market_value": 166500,
+      "close_price": 222000,
+      "quote_date": "2026-12-18",
+      "rank": 40,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "003670",
+      "name": "포스코퓨처엠",
+      "market_value": 163928,
+      "close_price": 184300,
+      "quote_date": "2026-12-18",
+      "rank": 41,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "096770",
+      "name": "SK이노베이션",
+      "market_value": 156543,
+      "close_price": 92600,
+      "quote_date": "2026-12-18",
+      "rank": 42,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "017670",
+      "name": "SK텔레콤",
+      "market_value": 154864,
+      "close_price": 72100,
+      "quote_date": "2026-12-18",
+      "rank": 43,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "003550",
+      "name": "LG",
+      "market_value": 154367,
+      "close_price": 102100,
+      "quote_date": "2026-12-18",
+      "rank": 44,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "024110",
+      "name": "기업은행",
+      "market_value": 142181,
+      "close_price": 17830,
+      "quote_date": "2026-12-18",
+      "rank": 45,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "028050",
+      "name": "삼성E&A",
+      "market_value": 142100,
+      "close_price": 72500,
+      "quote_date": "2026-12-18",
+      "rank": 46,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "010140",
+      "name": "삼성중공업",
+      "market_value": 141064,
+      "close_price": 16030,
+      "quote_date": "2026-12-18",
+      "rank": 47,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "006800",
+      "name": "미래에셋증권",
+      "market_value": 130868,
+      "close_price": 24100,
+      "quote_date": "2026-12-18",
+      "rank": 48,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "035720",
+      "name": "카카오",
+      "market_value": 130464,
+      "close_price": 29450,
+      "quote_date": "2026-12-18",
+      "rank": 49,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "272210",
+      "name": "한화시스템",
+      "market_value": 126954,
+      "close_price": 67200,
+      "quote_date": "2026-12-18",
+      "rank": 50,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "030200",
+      "name": "KT",
+      "market_value": 116056,
+      "close_price": 46050,
+      "quote_date": "2026-12-18",
+      "rank": 51,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "180640",
+      "name": "한진칼",
+      "market_value": 115365,
+      "close_price": 172800,
+      "quote_date": "2026-12-18",
+      "rank": 52,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "267250",
+      "name": "HD현대",
+      "market_value": 115251,
+      "close_price": 145900,
+      "quote_date": "2026-12-18",
+      "rank": 53,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "307950",
+      "name": "현대오토에버",
+      "market_value": 114632,
+      "close_price": 418000,
+      "quote_date": "2026-12-18",
+      "rank": 54,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "005830",
+      "name": "DB손해보험",
+      "market_value": 109320,
+      "close_price": 166900,
+      "quote_date": "2026-12-18",
+      "rank": 55,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "003490",
+      "name": "대한항공",
+      "market_value": 109177,
+      "close_price": 29650,
+      "quote_date": "2026-12-18",
+      "rank": 56,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "278470",
+      "name": "에이피알",
+      "market_value": 106886,
+      "close_price": 285500,
+      "quote_date": "2026-12-18",
+      "rank": 57,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "010950",
+      "name": "S-Oil",
+      "market_value": 104927,
+      "close_price": 93200,
+      "quote_date": "2026-12-18",
+      "rank": 58,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "323410",
+      "name": "카카오뱅크",
+      "market_value": 102819,
+      "close_price": 21550,
+      "quote_date": "2026-12-18",
+      "rank": 59,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "000150",
+      "name": "두산",
+      "market_value": 96103,
+      "close_price": 675000,
+      "quote_date": "2026-12-18",
+      "rank": 60,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "047810",
+      "name": "한국항공우주",
+      "market_value": 94453,
+      "close_price": 96900,
+      "quote_date": "2026-12-18",
+      "rank": 61,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "064400",
+      "name": "LG씨엔에스",
+      "market_value": 94076,
+      "close_price": 97100,
+      "quote_date": "2026-12-18",
+      "rank": 62,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "000720",
+      "name": "현대건설",
+      "market_value": 90421,
+      "close_price": 81200,
+      "quote_date": "2026-12-18",
+      "rank": 63,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "259960",
+      "name": "크래프톤",
+      "market_value": 89464,
+      "close_price": 196700,
+      "quote_date": "2026-12-18",
+      "rank": 64,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "0126Z0",
+      "name": "삼성에피스홀딩스",
+      "market_value": 88708,
+      "close_price": 356500,
+      "quote_date": "2026-12-18",
+      "rank": 65,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "047050",
+      "name": "포스코인터내셔널",
+      "market_value": 88313,
+      "close_price": 50200,
+      "quote_date": "2026-12-18",
+      "rank": 66,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "443060",
+      "name": "HD현대마린솔루션",
+      "market_value": 88008,
+      "close_price": 196300,
+      "quote_date": "2026-12-18",
+      "rank": 67,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "005940",
+      "name": "NH투자증권",
+      "market_value": 87686,
+      "close_price": 23750,
+      "quote_date": "2026-12-18",
+      "rank": 68,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "079550",
+      "name": "LIG디펜스앤에어로스페이스",
+      "market_value": 86130,
+      "close_price": 391500,
+      "quote_date": "2026-12-18",
+      "rank": 69,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "003230",
+      "name": "삼양식품",
+      "market_value": 86027,
+      "close_price": 1142000,
+      "quote_date": "2026-12-18",
+      "rank": 70,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "090430",
+      "name": "아모레퍼시픽",
+      "market_value": 80077,
+      "close_price": 136900,
+      "quote_date": "2026-12-18",
+      "rank": 71,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "161390",
+      "name": "한국타이어앤테크놀로지",
+      "market_value": 79156,
+      "close_price": 63900,
+      "quote_date": "2026-12-18",
+      "rank": 72,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "071050",
+      "name": "한국금융지주",
+      "market_value": 77849,
+      "close_price": 139700,
+      "quote_date": "2026-12-18",
+      "rank": 73,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "011070",
+      "name": "LG이노텍",
+      "market_value": 75963,
+      "close_price": 321000,
+      "quote_date": "2026-12-18",
+      "rank": 74,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "064350",
+      "name": "현대로템",
+      "market_value": 74217,
+      "close_price": 68000,
+      "quote_date": "2026-12-18",
+      "rank": 75,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "352820",
+      "name": "하이브",
+      "market_value": 73540,
+      "close_price": 170600,
+      "quote_date": "2026-12-18",
+      "rank": 76,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "000500",
+      "name": "가온전선",
+      "market_value": 70424,
+      "close_price": 236500,
+      "quote_date": "2026-12-18",
+      "rank": 77,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "016360",
+      "name": "삼성증권",
+      "market_value": 69565,
+      "close_price": 77900,
+      "quote_date": "2026-12-18",
+      "rank": 78,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "006260",
+      "name": "LS",
+      "market_value": 69264,
+      "close_price": 222000,
+      "quote_date": "2026-12-18",
+      "rank": 79,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "021240",
+      "name": "코웨이",
+      "market_value": 68586,
+      "close_price": 97800,
+      "quote_date": "2026-12-18",
+      "rank": 80,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "326030",
+      "name": "SK바이오팜",
+      "market_value": 67428,
+      "close_price": 86100,
+      "quote_date": "2026-12-18",
+      "rank": 81,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "078930",
+      "name": "GS",
+      "market_value": 65306,
+      "close_price": 70300,
+      "quote_date": "2026-12-18",
+      "rank": 82,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "039490",
+      "name": "키움증권",
+      "market_value": 63079,
+      "close_price": 240500,
+      "quote_date": "2026-12-18",
+      "rank": 83,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "032640",
+      "name": "LG유플러스",
+      "market_value": 62943,
+      "close_price": 14830,
+      "quote_date": "2026-12-18",
+      "rank": 84,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "128940",
+      "name": "한미약품",
+      "market_value": 58793,
+      "close_price": 462000,
+      "quote_date": "2026-12-18",
+      "rank": 85,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "007660",
+      "name": "이수페타시스",
+      "market_value": 57039,
+      "close_price": 77700,
+      "quote_date": "2026-12-18",
+      "rank": 86,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "000100",
+      "name": "유한양행",
+      "market_value": 55285,
+      "close_price": 75100,
+      "quote_date": "2026-12-18",
+      "rank": 87,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "009830",
+      "name": "한화솔루션",
+      "market_value": 50713,
+      "close_price": 22550,
+      "quote_date": "2026-12-18",
+      "rank": 88,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "005387",
+      "name": "현대차2우B",
+      "market_value": 49536,
+      "close_price": 144600,
+      "quote_date": "2026-12-18",
+      "rank": 89,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "029780",
+      "name": "삼성카드",
+      "market_value": 49240,
+      "close_price": 42500,
+      "quote_date": "2026-12-18",
+      "rank": 90,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "000880",
+      "name": "한화",
+      "market_value": 48263,
+      "close_price": 90500,
+      "quote_date": "2026-12-18",
+      "rank": 91,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "047040",
+      "name": "대우건설",
+      "market_value": 47088,
+      "close_price": 11460,
+      "quote_date": "2026-12-18",
+      "rank": 92,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "271560",
+      "name": "오리온",
+      "market_value": 46091,
+      "close_price": 116600,
+      "quote_date": "2026-12-18",
+      "rank": 93,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "088980",
+      "name": "맥쿼리인프라",
+      "market_value": 45593,
+      "close_price": 9520,
+      "quote_date": "2026-12-18",
+      "rank": 94,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "377300",
+      "name": "카카오페이",
+      "market_value": 44999,
+      "close_price": 33250,
+      "quote_date": "2026-12-18",
+      "rank": 95,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "241560",
+      "name": "두산밥캣",
+      "market_value": 44381,
+      "close_price": 46300,
+      "quote_date": "2026-12-18",
+      "rank": 96,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "062040",
+      "name": "산일전기",
+      "market_value": 43268,
+      "close_price": 141200,
+      "quote_date": "2026-12-18",
+      "rank": 97,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "175330",
+      "name": "JB금융지주",
+      "market_value": 42900,
+      "close_price": 23000,
+      "quote_date": "2026-12-18",
+      "rank": 98,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "008930",
+      "name": "한미사이언스",
+      "market_value": 42057,
+      "close_price": 61900,
+      "quote_date": "2026-12-18",
+      "rank": 99,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "353200",
+      "name": "대덕전자",
+      "market_value": 41955,
+      "close_price": 84900,
+      "quote_date": "2026-12-18",
+      "rank": 100,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "267270",
+      "name": "HD건설기계",
+      "market_value": 41180,
+      "close_price": 86700,
+      "quote_date": "2026-12-18",
+      "rank": 101,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "001440",
+      "name": "대한전선",
+      "market_value": 40374,
+      "close_price": 20600,
+      "quote_date": "2026-12-18",
+      "rank": 102,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "138930",
+      "name": "BNK금융지주",
+      "market_value": 40257,
+      "close_price": 13120,
+      "quote_date": "2026-12-18",
+      "rank": 103,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "004020",
+      "name": "현대제철",
+      "market_value": 39700,
+      "close_price": 29750,
+      "quote_date": "2026-12-18",
+      "rank": 104,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "192820",
+      "name": "코스맥스",
+      "market_value": 39553,
+      "close_price": 348500,
+      "quote_date": "2026-12-18",
+      "rank": 105,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "036570",
+      "name": "NC",
+      "market_value": 38413,
+      "close_price": 178300,
+      "quote_date": "2026-12-18",
+      "rank": 106,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "002380",
+      "name": "KCC",
+      "market_value": 38324,
+      "close_price": 446000,
+      "quote_date": "2026-12-18",
+      "rank": 107,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "001450",
+      "name": "현대해상",
+      "market_value": 37680,
+      "close_price": 44200,
+      "quote_date": "2026-12-18",
+      "rank": 108,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "018880",
+      "name": "한온시스템",
+      "market_value": 37407,
+      "close_price": 3645,
+      "quote_date": "2026-12-18",
+      "rank": 109,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "022100",
+      "name": "포스코DX",
+      "market_value": 37249,
+      "close_price": 24500,
+      "quote_date": "2026-12-18",
+      "rank": 110,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "454910",
+      "name": "두산로보틱스",
+      "market_value": 36429,
+      "close_price": 56200,
+      "quote_date": "2026-12-18",
+      "rank": 111,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "051900",
+      "name": "LG생활건강",
+      "market_value": 35717,
+      "close_price": 238500,
+      "quote_date": "2026-12-18",
+      "rank": 112,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "034220",
+      "name": "LG디스플레이",
+      "market_value": 35250,
+      "close_price": 7050,
+      "quote_date": "2026-12-18",
+      "rank": 113,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "001040",
+      "name": "CJ",
+      "market_value": 34954,
+      "close_price": 119800,
+      "quote_date": "2026-12-18",
+      "rank": 114,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "010060",
+      "name": "OCI홀딩스",
+      "market_value": 34366,
+      "close_price": 184800,
+      "quote_date": "2026-12-18",
+      "rank": 115,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "011790",
+      "name": "SKC",
+      "market_value": 33876,
+      "close_price": 68300,
+      "quote_date": "2026-12-18",
+      "rank": 116,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "012750",
+      "name": "에스원",
+      "market_value": 33844,
+      "close_price": 100100,
+      "quote_date": "2026-12-18",
+      "rank": 117,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "000990",
+      "name": "DB하이텍",
+      "market_value": 33729,
+      "close_price": 78600,
+      "quote_date": "2026-12-18",
+      "rank": 118,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "088350",
+      "name": "한화생명",
+      "market_value": 33525,
+      "close_price": 3860,
+      "quote_date": "2026-12-18",
+      "rank": 119,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "036460",
+      "name": "한국가스공사",
+      "market_value": 32494,
+      "close_price": 35200,
+      "quote_date": "2026-12-18",
+      "rank": 120,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "009420",
+      "name": "한올바이오파마",
+      "market_value": 32285,
+      "close_price": 61800,
+      "quote_date": "2026-12-18",
+      "rank": 121,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "161890",
+      "name": "한국콜마",
+      "market_value": 32103,
+      "close_price": 136000,
+      "quote_date": "2026-12-18",
+      "rank": 122,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "005385",
+      "name": "현대차우",
+      "market_value": 31883,
+      "close_price": 139600,
+      "quote_date": "2026-12-18",
+      "rank": 123,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "052690",
+      "name": "한전기술",
+      "market_value": 31111,
+      "close_price": 81400,
+      "quote_date": "2026-12-18",
+      "rank": 124,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "103590",
+      "name": "일진전기",
+      "market_value": 30042,
+      "close_price": 63000,
+      "quote_date": "2026-12-18",
+      "rank": 125,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "066970",
+      "name": "엘앤에프",
+      "market_value": 29702,
+      "close_price": 73000,
+      "quote_date": "2026-12-18",
+      "rank": 126,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "302440",
+      "name": "SK바이오사이언스",
+      "market_value": 29068,
+      "close_price": 37050,
+      "quote_date": "2026-12-18",
+      "rank": 127,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "035250",
+      "name": "강원랜드",
+      "market_value": 28475,
+      "close_price": 13310,
+      "quote_date": "2026-12-18",
+      "rank": 128,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "085620",
+      "name": "미래에셋생명",
+      "market_value": 28455,
+      "close_price": 21050,
+      "quote_date": "2026-12-18",
+      "rank": 129,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "111770",
+      "name": "영원무역",
+      "market_value": 28096,
+      "close_price": 65000,
+      "quote_date": "2026-12-18",
+      "rank": 130,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "097950",
+      "name": "CJ제일제당",
+      "market_value": 27308,
+      "close_price": 181400,
+      "quote_date": "2026-12-18",
+      "rank": 131,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "028670",
+      "name": "팬오션",
+      "market_value": 27156,
+      "close_price": 5080,
+      "quote_date": "2026-12-18",
+      "rank": 132,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "007340",
+      "name": "DN오토모티브",
+      "market_value": 26652,
+      "close_price": 45550,
+      "quote_date": "2026-12-18",
+      "rank": 133,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "457190",
+      "name": "이수스페셜티케미컬",
+      "market_value": 26230,
+      "close_price": 86800,
+      "quote_date": "2026-12-18",
+      "rank": 134,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "006360",
+      "name": "GS건설",
+      "market_value": 25674,
+      "close_price": 30000,
+      "quote_date": "2026-12-18",
+      "rank": 135,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "082740",
+      "name": "한화엔진",
+      "market_value": 25451,
+      "close_price": 30500,
+      "quote_date": "2026-12-18",
+      "rank": 136,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "011780",
+      "name": "금호석유화학",
+      "market_value": 25418,
+      "close_price": 102000,
+      "quote_date": "2026-12-18",
+      "rank": 137,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "017800",
+      "name": "현대엘리베이터",
+      "market_value": 25404,
+      "close_price": 69400,
+      "quote_date": "2026-12-18",
+      "rank": 138,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "026960",
+      "name": "동서",
+      "market_value": 25374,
+      "close_price": 25450,
+      "quote_date": "2026-12-18",
+      "rank": 139,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "031210",
+      "name": "서울보증보험",
+      "market_value": 25136,
+      "close_price": 36000,
+      "quote_date": "2026-12-18",
+      "rank": 140,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "020150",
+      "name": "롯데에너지머티리얼즈",
+      "market_value": 24978,
+      "close_price": 47700,
+      "quote_date": "2026-12-18",
+      "rank": 141,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "251270",
+      "name": "넷마블",
+      "market_value": 24890,
+      "close_price": 30600,
+      "quote_date": "2026-12-18",
+      "rank": 142,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "004990",
+      "name": "롯데지주",
+      "market_value": 24816,
+      "close_price": 24900,
+      "quote_date": "2026-12-18",
+      "rank": 143,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "004800",
+      "name": "효성",
+      "market_value": 24541,
+      "close_price": 146600,
+      "quote_date": "2026-12-18",
+      "rank": 144,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "004170",
+      "name": "신세계",
+      "market_value": 24038,
+      "close_price": 254500,
+      "quote_date": "2026-12-18",
+      "rank": 145,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "139130",
+      "name": "iM금융지주",
+      "market_value": 23626,
+      "close_price": 15080,
+      "quote_date": "2026-12-18",
+      "rank": 146,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "005850",
+      "name": "에스엘",
+      "market_value": 23596,
+      "close_price": 50800,
+      "quote_date": "2026-12-18",
+      "rank": 147,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "282330",
+      "name": "BGF리테일",
+      "market_value": 23580,
+      "close_price": 136500,
+      "quote_date": "2026-12-18",
+      "rank": 148,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "489790",
+      "name": "한화비전",
+      "market_value": 23452,
+      "close_price": 46450,
+      "quote_date": "2026-12-18",
+      "rank": 149,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "011170",
+      "name": "롯데케미칼",
+      "market_value": 22714,
+      "close_price": 53100,
+      "quote_date": "2026-12-18",
+      "rank": 150,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "281820",
+      "name": "케이씨텍",
+      "market_value": 22135,
+      "close_price": 111800,
+      "quote_date": "2026-12-18",
+      "rank": 151,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "450080",
+      "name": "에코프로머티",
+      "market_value": 22129,
+      "close_price": 31250,
+      "quote_date": "2026-12-18",
+      "rank": 152,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "383220",
+      "name": "F&F",
+      "market_value": 21552,
+      "close_price": 57500,
+      "quote_date": "2026-12-18",
+      "rank": 153,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "181710",
+      "name": "NHN",
+      "market_value": 21337,
+      "close_price": 66000,
+      "quote_date": "2026-12-18",
+      "rank": 154,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "002790",
+      "name": "아모레퍼시픽홀딩스",
+      "market_value": 21332,
+      "close_price": 27900,
+      "quote_date": "2026-12-18",
+      "rank": 155,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "003690",
+      "name": "코리안리",
+      "market_value": 21189,
+      "close_price": 11990,
+      "quote_date": "2026-12-18",
+      "rank": 156,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "089860",
+      "name": "롯데렌탈",
+      "market_value": 21132,
+      "close_price": 58200,
+      "quote_date": "2026-12-18",
+      "rank": 157,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "001720",
+      "name": "신영증권",
+      "market_value": 20977,
+      "close_price": 127600,
+      "quote_date": "2026-12-18",
+      "rank": 158,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "000240",
+      "name": "한국앤컴퍼니",
+      "market_value": 20743,
+      "close_price": 21850,
+      "quote_date": "2026-12-18",
+      "rank": 159,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "014680",
+      "name": "한솔케미칼",
+      "market_value": 20725,
+      "close_price": 192000,
+      "quote_date": "2026-12-18",
+      "rank": 160,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "004370",
+      "name": "농심",
+      "market_value": 20559,
+      "close_price": 338000,
+      "quote_date": "2026-12-18",
+      "rank": 161,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "005440",
+      "name": "현대지에프홀딩스",
+      "market_value": 20362,
+      "close_price": 11570,
+      "quote_date": "2026-12-18",
+      "rank": 162,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "009970",
+      "name": "영원무역홀딩스",
+      "market_value": 20088,
+      "close_price": 164100,
+      "quote_date": "2026-12-18",
+      "rank": 163,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "023530",
+      "name": "롯데쇼핑",
+      "market_value": 20057,
+      "close_price": 70900,
+      "quote_date": "2026-12-18",
+      "rank": 164,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "336260",
+      "name": "두산퓨얼셀",
+      "market_value": 19386,
+      "close_price": 29600,
+      "quote_date": "2026-12-18",
+      "rank": 165,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "204320",
+      "name": "HL만도",
+      "market_value": 19229,
+      "close_price": 40950,
+      "quote_date": "2026-12-18",
+      "rank": 166,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "030000",
+      "name": "제일기획",
+      "market_value": 19215,
+      "close_price": 19370,
+      "quote_date": "2026-12-18",
+      "rank": 167,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "279570",
+      "name": "케이뱅크",
+      "market_value": 19149,
+      "close_price": 4720,
+      "quote_date": "2026-12-18",
+      "rank": 168,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "375500",
+      "name": "DL이앤씨",
+      "market_value": 18805,
+      "close_price": 48600,
+      "quote_date": "2026-12-18",
+      "rank": 169,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "018670",
+      "name": "SK가스",
+      "market_value": 18631,
+      "close_price": 201000,
+      "quote_date": "2026-12-18",
+      "rank": 170,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "139480",
+      "name": "이마트",
+      "market_value": 18616,
+      "close_price": 68900,
+      "quote_date": "2026-12-18",
+      "rank": 171,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "007810",
+      "name": "코리아써키트",
+      "market_value": 18131,
+      "close_price": 75600,
+      "quote_date": "2026-12-18",
+      "rank": 172,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "483650",
+      "name": "달바글로벌",
+      "market_value": 17691,
+      "close_price": 141100,
+      "quote_date": "2026-12-18",
+      "rank": 173,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "112610",
+      "name": "씨에스윈드",
+      "market_value": 17691,
+      "close_price": 41950,
+      "quote_date": "2026-12-18",
+      "rank": 174,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "020560",
+      "name": "아시아나항공",
+      "market_value": 17612,
+      "close_price": 8550,
+      "quote_date": "2026-12-18",
+      "rank": 175,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "007070",
+      "name": "GS리테일",
+      "market_value": 17390,
+      "close_price": 20800,
+      "quote_date": "2026-12-18",
+      "rank": 176,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "294870",
+      "name": "IPARK현대산업개발",
+      "market_value": 16872,
+      "close_price": 25600,
+      "quote_date": "2026-12-18",
+      "rank": 177,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "023590",
+      "name": "다우기술",
+      "market_value": 16752,
+      "close_price": 38700,
+      "quote_date": "2026-12-18",
+      "rank": 178,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "051600",
+      "name": "한전KPS",
+      "market_value": 16650,
+      "close_price": 37000,
+      "quote_date": "2026-12-18",
+      "rank": 179,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "069960",
+      "name": "현대백화점",
+      "market_value": 16362,
+      "close_price": 76700,
+      "quote_date": "2026-12-18",
+      "rank": 180,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "462870",
+      "name": "시프트업",
+      "market_value": 16300,
+      "close_price": 27900,
+      "quote_date": "2026-12-18",
+      "rank": 181,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "006040",
+      "name": "동원산업",
+      "market_value": 15648,
+      "close_price": 35450,
+      "quote_date": "2026-12-18",
+      "rank": 182,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "081660",
+      "name": "미스토홀딩스",
+      "market_value": 15636,
+      "close_price": 29450,
+      "quote_date": "2026-12-18",
+      "rank": 183,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "395400",
+      "name": "SK리츠",
+      "market_value": 15593,
+      "close_price": 5180,
+      "quote_date": "2026-12-18",
+      "rank": 184,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "439260",
+      "name": "대한조선",
+      "market_value": 15426,
+      "close_price": 40500,
+      "quote_date": "2026-12-18",
+      "rank": 185,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "000120",
+      "name": "CJ대한통운",
+      "market_value": 15147,
+      "close_price": 66400,
+      "quote_date": "2026-12-18",
+      "rank": 186,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "103140",
+      "name": "풍산",
+      "market_value": 14741,
+      "close_price": 52600,
+      "quote_date": "2026-12-18",
+      "rank": 187,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "001800",
+      "name": "오리온홀딩스",
+      "market_value": 14528,
+      "close_price": 24150,
+      "quote_date": "2026-12-18",
+      "rank": 188,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "073240",
+      "name": "금호타이어",
+      "market_value": 14449,
+      "close_price": 5030,
+      "quote_date": "2026-12-18",
+      "rank": 189,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "006280",
+      "name": "녹십자",
+      "market_value": 14258,
+      "close_price": 122000,
+      "quote_date": "2026-12-18",
+      "rank": 190,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "011210",
+      "name": "현대위아",
+      "market_value": 14005,
+      "close_price": 51500,
+      "quote_date": "2026-12-18",
+      "rank": 191,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "071970",
+      "name": "HD현대마린엔진",
+      "market_value": 13857,
+      "close_price": 40850,
+      "quote_date": "2026-12-18",
+      "rank": 192,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "008770",
+      "name": "호텔신라",
+      "market_value": 13776,
+      "close_price": 35100,
+      "quote_date": "2026-12-18",
+      "rank": 193,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "001430",
+      "name": "세아베스틸지주",
+      "market_value": 13538,
+      "close_price": 37750,
+      "quote_date": "2026-12-18",
+      "rank": 194,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "192080",
+      "name": "더블유게임즈",
+      "market_value": 13403,
+      "close_price": 63300,
+      "quote_date": "2026-12-18",
+      "rank": 195,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "006120",
+      "name": "SK디스커버리",
+      "market_value": 12851,
+      "close_price": 73800,
+      "quote_date": "2026-12-18",
+      "rank": 196,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "280360",
+      "name": "롯데웰푸드",
+      "market_value": 12739,
+      "close_price": 138400,
+      "quote_date": "2026-12-18",
+      "rank": 197,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "001120",
+      "name": "LX인터내셔널",
+      "market_value": 12636,
+      "close_price": 32600,
+      "quote_date": "2026-12-18",
+      "rank": 198,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "229640",
+      "name": "LS에코에너지",
+      "market_value": 12418,
+      "close_price": 40550,
+      "quote_date": "2026-12-18",
+      "rank": 199,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "415640",
+      "name": "KB발해인프라",
+      "market_value": 12279,
+      "close_price": 10020,
+      "quote_date": "2026-12-18",
+      "rank": 200,
+      "snapshot_date": "2026-12-18"
+    }
+  ],
+  "KOSDAQ150": [
+    {
+      "code": "196170",
+      "name": "알테오젠",
+      "market_value": 128123,
+      "close_price": 183900,
+      "quote_date": "2026-12-18",
+      "rank": 1,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "247540",
+      "name": "에코프로비엠",
+      "market_value": 107731,
+      "close_price": 100000,
+      "quote_date": "2026-12-18",
+      "rank": 2,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "277810",
+      "name": "레인보우로보틱스",
+      "market_value": 103013,
+      "close_price": 531000,
+      "quote_date": "2026-12-18",
+      "rank": 3,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "086520",
+      "name": "에코프로",
+      "market_value": 97759,
+      "close_price": 72000,
+      "quote_date": "2026-12-18",
+      "rank": 4,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "036930",
+      "name": "주성엔지니어링",
+      "market_value": 70372,
+      "close_price": 151400,
+      "quote_date": "2026-12-18",
+      "rank": 5,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "000250",
+      "name": "삼천당제약",
+      "market_value": 47150,
+      "close_price": 201000,
+      "quote_date": "2026-12-18",
+      "rank": 6,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "222800",
+      "name": "심텍",
+      "market_value": 43483,
+      "close_price": 109300,
+      "quote_date": "2026-12-18",
+      "rank": 7,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "058470",
+      "name": "리노공업",
+      "market_value": 41840,
+      "close_price": 54900,
+      "quote_date": "2026-12-18",
+      "rank": 8,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "108490",
+      "name": "로보티즈",
+      "market_value": 39465,
+      "close_price": 269000,
+      "quote_date": "2026-12-18",
+      "rank": 9,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "310210",
+      "name": "보로노이",
+      "market_value": 39188,
+      "close_price": 210500,
+      "quote_date": "2026-12-18",
+      "rank": 10,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "039030",
+      "name": "이오테크닉스",
+      "market_value": 38499,
+      "close_price": 312500,
+      "quote_date": "2026-12-18",
+      "rank": 11,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "028300",
+      "name": "HLB",
+      "market_value": 37319,
+      "close_price": 28000,
+      "quote_date": "2026-12-18",
+      "rank": 12,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "240810",
+      "name": "원익IPS",
+      "market_value": 37107,
+      "close_price": 75600,
+      "quote_date": "2026-12-18",
+      "rank": 13,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "053800",
+      "name": "안랩",
+      "market_value": 35883,
+      "close_price": 322500,
+      "quote_date": "2026-12-18",
+      "rank": 14,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "403870",
+      "name": "HPSP",
+      "market_value": 35512,
+      "close_price": 43150,
+      "quote_date": "2026-12-18",
+      "rank": 15,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "031980",
+      "name": "피에스케이홀딩스",
+      "market_value": 31416,
+      "close_price": 145700,
+      "quote_date": "2026-12-18",
+      "rank": 16,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "298380",
+      "name": "에이비엘바이오",
+      "market_value": 29673,
+      "close_price": 53000,
+      "quote_date": "2026-12-18",
+      "rank": 17,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "319660",
+      "name": "피에스케이",
+      "market_value": 26649,
+      "close_price": 92000,
+      "quote_date": "2026-12-18",
+      "rank": 18,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "226950",
+      "name": "올릭스",
+      "market_value": 26332,
+      "close_price": 115100,
+      "quote_date": "2026-12-18",
+      "rank": 19,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "437730",
+      "name": "삼현",
+      "market_value": 26213,
+      "close_price": 80700,
+      "quote_date": "2026-12-18",
+      "rank": 20,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "141080",
+      "name": "리가켐바이오",
+      "market_value": 25257,
+      "close_price": 68200,
+      "quote_date": "2026-12-18",
+      "rank": 21,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "095340",
+      "name": "ISC",
+      "market_value": 25119,
+      "close_price": 118500,
+      "quote_date": "2026-12-18",
+      "rank": 22,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "145020",
+      "name": "휴젤",
+      "market_value": 24797,
+      "close_price": 203000,
+      "quote_date": "2026-12-18",
+      "rank": 23,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "214450",
+      "name": "파마리서치",
+      "market_value": 23896,
+      "close_price": 230000,
+      "quote_date": "2026-12-18",
+      "rank": 24,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "058610",
+      "name": "에스피지",
+      "market_value": 23530,
+      "close_price": 106100,
+      "quote_date": "2026-12-18",
+      "rank": 25,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "030530",
+      "name": "원익홀딩스",
+      "market_value": 23133,
+      "close_price": 29950,
+      "quote_date": "2026-12-18",
+      "rank": 26,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "010170",
+      "name": "대한광통신",
+      "market_value": 22810,
+      "close_price": 14670,
+      "quote_date": "2026-12-18",
+      "rank": 27,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "218410",
+      "name": "RFHIC",
+      "market_value": 21501,
+      "close_price": 80900,
+      "quote_date": "2026-12-18",
+      "rank": 28,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "087010",
+      "name": "펩트론",
+      "market_value": 20566,
+      "close_price": 88200,
+      "quote_date": "2026-12-18",
+      "rank": 29,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "319400",
+      "name": "현대무벡스",
+      "market_value": 20449,
+      "close_price": 18360,
+      "quote_date": "2026-12-18",
+      "rank": 30,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "140410",
+      "name": "메지온",
+      "market_value": 20262,
+      "close_price": 65600,
+      "quote_date": "2026-12-18",
+      "rank": 31,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "131290",
+      "name": "티에스이",
+      "market_value": 20165,
+      "close_price": 182300,
+      "quote_date": "2026-12-18",
+      "rank": 32,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "064760",
+      "name": "티씨케이",
+      "market_value": 20045,
+      "close_price": 179300,
+      "quote_date": "2026-12-18",
+      "rank": 33,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "041510",
+      "name": "에스엠",
+      "market_value": 19804,
+      "close_price": 86500,
+      "quote_date": "2026-12-18",
+      "rank": 34,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "095610",
+      "name": "테스",
+      "market_value": 19467,
+      "close_price": 101600,
+      "quote_date": "2026-12-18",
+      "rank": 35,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "257720",
+      "name": "실리콘투",
+      "market_value": 19378,
+      "close_price": 29550,
+      "quote_date": "2026-12-18",
+      "rank": 36,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "178320",
+      "name": "서진시스템",
+      "market_value": 18926,
+      "close_price": 29700,
+      "quote_date": "2026-12-18",
+      "rank": 37,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "357780",
+      "name": "솔브레인",
+      "market_value": 18669,
+      "close_price": 240000,
+      "quote_date": "2026-12-18",
+      "rank": 38,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "080220",
+      "name": "제주반도체",
+      "market_value": 18358,
+      "close_price": 53300,
+      "quote_date": "2026-12-18",
+      "rank": 39,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "347850",
+      "name": "디앤디파마텍",
+      "market_value": 18283,
+      "close_price": 39750,
+      "quote_date": "2026-12-18",
+      "rank": 40,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "263750",
+      "name": "펄어비스",
+      "market_value": 18099,
+      "close_price": 28800,
+      "quote_date": "2026-12-18",
+      "rank": 41,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "068760",
+      "name": "셀트리온제약",
+      "market_value": 18050,
+      "close_price": 40650,
+      "quote_date": "2026-12-18",
+      "rank": 42,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "005290",
+      "name": "동진쎄미켐",
+      "market_value": 17992,
+      "close_price": 35300,
+      "quote_date": "2026-12-18",
+      "rank": 43,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "084370",
+      "name": "유진테크",
+      "market_value": 17829,
+      "close_price": 77800,
+      "quote_date": "2026-12-18",
+      "rank": 44,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "098460",
+      "name": "고영",
+      "market_value": 17801,
+      "close_price": 26100,
+      "quote_date": "2026-12-18",
+      "rank": 45,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "237690",
+      "name": "에스티팜",
+      "market_value": 17474,
+      "close_price": 83700,
+      "quote_date": "2026-12-18",
+      "rank": 46,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "078600",
+      "name": "대주전자재료",
+      "market_value": 16851,
+      "close_price": 107300,
+      "quote_date": "2026-12-18",
+      "rank": 47,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "440110",
+      "name": "파두",
+      "market_value": 16821,
+      "close_price": 33600,
+      "quote_date": "2026-12-18",
+      "rank": 48,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "214150",
+      "name": "클래시스",
+      "market_value": 16766,
+      "close_price": 25700,
+      "quote_date": "2026-12-18",
+      "rank": 49,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "035900",
+      "name": "JYP Ent.",
+      "market_value": 16221,
+      "close_price": 45650,
+      "quote_date": "2026-12-18",
+      "rank": 50,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "067310",
+      "name": "하나마이크론",
+      "market_value": 16192,
+      "close_price": 24350,
+      "quote_date": "2026-12-18",
+      "rank": 51,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "036540",
+      "name": "SFA반도체",
+      "market_value": 15706,
+      "close_price": 9550,
+      "quote_date": "2026-12-18",
+      "rank": 52,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "214370",
+      "name": "케어젠",
+      "market_value": 15416,
+      "close_price": 28700,
+      "quote_date": "2026-12-18",
+      "rank": 53,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "323280",
+      "name": "태성",
+      "market_value": 14964,
+      "close_price": 49000,
+      "quote_date": "2026-12-18",
+      "rank": 54,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "328130",
+      "name": "루닛",
+      "market_value": 14683,
+      "close_price": 19720,
+      "quote_date": "2026-12-18",
+      "rank": 55,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "950260",
+      "name": "인제니아테라퓨틱스(Reg.S)",
+      "market_value": 14487,
+      "close_price": 29300,
+      "quote_date": "2026-12-18",
+      "rank": 56,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "032820",
+      "name": "우리기술",
+      "market_value": 14486,
+      "close_price": 8270,
+      "quote_date": "2026-12-18",
+      "rank": 57,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "043260",
+      "name": "성호전자",
+      "market_value": 14162,
+      "close_price": 18770,
+      "quote_date": "2026-12-18",
+      "rank": 58,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "347700",
+      "name": "스피어",
+      "market_value": 13919,
+      "close_price": 27000,
+      "quote_date": "2026-12-18",
+      "rank": 59,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "232140",
+      "name": "와이씨",
+      "market_value": 13505,
+      "close_price": 16460,
+      "quote_date": "2026-12-18",
+      "rank": 60,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "131970",
+      "name": "두산테스나",
+      "market_value": 13413,
+      "close_price": 69400,
+      "quote_date": "2026-12-18",
+      "rank": 61,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "003380",
+      "name": "하림지주",
+      "market_value": 13261,
+      "close_price": 11840,
+      "quote_date": "2026-12-18",
+      "rank": 62,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "204270",
+      "name": "제이앤티씨",
+      "market_value": 12900,
+      "close_price": 22300,
+      "quote_date": "2026-12-18",
+      "rank": 63,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "007390",
+      "name": "네이처셀",
+      "market_value": 12698,
+      "close_price": 19700,
+      "quote_date": "2026-12-18",
+      "rank": 64,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "083650",
+      "name": "비에이치아이",
+      "market_value": 12548,
+      "close_price": 40550,
+      "quote_date": "2026-12-18",
+      "rank": 65,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "241710",
+      "name": "코스메카코리아",
+      "market_value": 12538,
+      "close_price": 117400,
+      "quote_date": "2026-12-18",
+      "rank": 66,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "039200",
+      "name": "오스코텍",
+      "market_value": 12472,
+      "close_price": 32600,
+      "quote_date": "2026-12-18",
+      "rank": 67,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "060370",
+      "name": "LS마린솔루션",
+      "market_value": 12302,
+      "close_price": 23550,
+      "quote_date": "2026-12-18",
+      "rank": 68,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "089030",
+      "name": "테크윙",
+      "market_value": 12283,
+      "close_price": 33150,
+      "quote_date": "2026-12-18",
+      "rank": 69,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "140860",
+      "name": "파크시스템스",
+      "market_value": 12250,
+      "close_price": 174800,
+      "quote_date": "2026-12-18",
+      "rank": 70,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "086450",
+      "name": "동국제약",
+      "market_value": 12190,
+      "close_price": 26950,
+      "quote_date": "2026-12-18",
+      "rank": 71,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "096530",
+      "name": "씨젠",
+      "market_value": 12104,
+      "close_price": 25900,
+      "quote_date": "2026-12-18",
+      "rank": 72,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "195940",
+      "name": "HK이노엔",
+      "market_value": 11969,
+      "close_price": 42250,
+      "quote_date": "2026-12-18",
+      "rank": 73,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "293490",
+      "name": "카카오게임즈",
+      "market_value": 11966,
+      "close_price": 11210,
+      "quote_date": "2026-12-18",
+      "rank": 74,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "290650",
+      "name": "엘앤씨바이오",
+      "market_value": 11800,
+      "close_price": 19310,
+      "quote_date": "2026-12-18",
+      "rank": 75,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "0009K0",
+      "name": "에임드바이오",
+      "market_value": 11770,
+      "close_price": 18070,
+      "quote_date": "2026-12-18",
+      "rank": 76,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "420770",
+      "name": "기가비스",
+      "market_value": 11560,
+      "close_price": 91200,
+      "quote_date": "2026-12-18",
+      "rank": 77,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "100790",
+      "name": "미래에셋벤처투자",
+      "market_value": 11076,
+      "close_price": 20850,
+      "quote_date": "2026-12-18",
+      "rank": 78,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "356860",
+      "name": "티엘비",
+      "market_value": 10808,
+      "close_price": 45600,
+      "quote_date": "2026-12-18",
+      "rank": 79,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "082920",
+      "name": "비츠로셀",
+      "market_value": 10788,
+      "close_price": 23900,
+      "quote_date": "2026-12-18",
+      "rank": 80,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "491000",
+      "name": "리브스메드",
+      "market_value": 10506,
+      "close_price": 41600,
+      "quote_date": "2026-12-18",
+      "rank": 81,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "099320",
+      "name": "쎄트렉아이",
+      "market_value": 10480,
+      "close_price": 95700,
+      "quote_date": "2026-12-18",
+      "rank": 82,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "032500",
+      "name": "케이엠더블유",
+      "market_value": 10379,
+      "close_price": 24600,
+      "quote_date": "2026-12-18",
+      "rank": 83,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "056190",
+      "name": "SFA",
+      "market_value": 10306,
+      "close_price": 28700,
+      "quote_date": "2026-12-18",
+      "rank": 84,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "476830",
+      "name": "알지노믹스",
+      "market_value": 10160,
+      "close_price": 36050,
+      "quote_date": "2026-12-18",
+      "rank": 85,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "121600",
+      "name": "나노신소재",
+      "market_value": 9957,
+      "close_price": 81200,
+      "quote_date": "2026-12-18",
+      "rank": 86,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "456160",
+      "name": "지투지바이오",
+      "market_value": 9948,
+      "close_price": 59700,
+      "quote_date": "2026-12-18",
+      "rank": 87,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "115180",
+      "name": "큐리언트",
+      "market_value": 9730,
+      "close_price": 21800,
+      "quote_date": "2026-12-18",
+      "rank": 88,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "065350",
+      "name": "신성델타테크",
+      "market_value": 9633,
+      "close_price": 35050,
+      "quote_date": "2026-12-18",
+      "rank": 89,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "089970",
+      "name": "브이엠",
+      "market_value": 9558,
+      "close_price": 35950,
+      "quote_date": "2026-12-18",
+      "rank": 90,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "160190",
+      "name": "하이젠알앤엠",
+      "market_value": 9514,
+      "close_price": 30800,
+      "quote_date": "2026-12-18",
+      "rank": 91,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "035760",
+      "name": "CJ ENM",
+      "market_value": 9495,
+      "close_price": 43300,
+      "quote_date": "2026-12-18",
+      "rank": 92,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "032190",
+      "name": "다우데이타",
+      "market_value": 9479,
+      "close_price": 24750,
+      "quote_date": "2026-12-18",
+      "rank": 93,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "251970",
+      "name": "펌텍코리아",
+      "market_value": 9337,
+      "close_price": 75300,
+      "quote_date": "2026-12-18",
+      "rank": 94,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "295310",
+      "name": "에이치브이엠",
+      "market_value": 9306,
+      "close_price": 72100,
+      "quote_date": "2026-12-18",
+      "rank": 95,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "468530",
+      "name": "프로티나",
+      "market_value": 9206,
+      "close_price": 82900,
+      "quote_date": "2026-12-18",
+      "rank": 96,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "281740",
+      "name": "레이크머티리얼즈",
+      "market_value": 9110,
+      "close_price": 13860,
+      "quote_date": "2026-12-18",
+      "rank": 97,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "183300",
+      "name": "코미코",
+      "market_value": 9019,
+      "close_price": 17560,
+      "quote_date": "2026-12-18",
+      "rank": 98,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "950160",
+      "name": "코오롱티슈진",
+      "market_value": 8956,
+      "close_price": 10540,
+      "quote_date": "2026-12-18",
+      "rank": 99,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "166090",
+      "name": "하나머티리얼즈",
+      "market_value": 8702,
+      "close_price": 44000,
+      "quote_date": "2026-12-18",
+      "rank": 100,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "090710",
+      "name": "휴림로봇",
+      "market_value": 8624,
+      "close_price": 7190,
+      "quote_date": "2026-12-18",
+      "rank": 101,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "122870",
+      "name": "와이지엔터테인먼트",
+      "market_value": 8598,
+      "close_price": 46000,
+      "quote_date": "2026-12-18",
+      "rank": 102,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "253450",
+      "name": "스튜디오드래곤",
+      "market_value": 8507,
+      "close_price": 28300,
+      "quote_date": "2026-12-18",
+      "rank": 103,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "059090",
+      "name": "미코",
+      "market_value": 8488,
+      "close_price": 25400,
+      "quote_date": "2026-12-18",
+      "rank": 104,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "093320",
+      "name": "케이아이엔엑스",
+      "market_value": 8486,
+      "close_price": 173900,
+      "quote_date": "2026-12-18",
+      "rank": 105,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "356680",
+      "name": "엑스게이트",
+      "market_value": 8477,
+      "close_price": 29700,
+      "quote_date": "2026-12-18",
+      "rank": 106,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "092870",
+      "name": "엑시콘",
+      "market_value": 8470,
+      "close_price": 64900,
+      "quote_date": "2026-12-18",
+      "rank": 107,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "083450",
+      "name": "GST",
+      "market_value": 8326,
+      "close_price": 45350,
+      "quote_date": "2026-12-18",
+      "rank": 108,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "0091L0",
+      "name": "엔키화이트햇",
+      "market_value": 8246,
+      "close_price": 77800,
+      "quote_date": "2026-12-18",
+      "rank": 109,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "127120",
+      "name": "제이에스링크",
+      "market_value": 7946,
+      "close_price": 21200,
+      "quote_date": "2026-12-18",
+      "rank": 110,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "252990",
+      "name": "샘씨엔에스",
+      "market_value": 7937,
+      "close_price": 13180,
+      "quote_date": "2026-12-18",
+      "rank": 111,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "458870",
+      "name": "씨어스",
+      "market_value": 7842,
+      "close_price": 20450,
+      "quote_date": "2026-12-18",
+      "rank": 112,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "036830",
+      "name": "솔브레인홀딩스",
+      "market_value": 7833,
+      "close_price": 38200,
+      "quote_date": "2026-12-18",
+      "rank": 113,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "466100",
+      "name": "클로봇",
+      "market_value": 7779,
+      "close_price": 24950,
+      "quote_date": "2026-12-18",
+      "rank": 114,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "425420",
+      "name": "티에프이",
+      "market_value": 7655,
+      "close_price": 62000,
+      "quote_date": "2026-12-18",
+      "rank": 115,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "085660",
+      "name": "차바이오텍",
+      "market_value": 7596,
+      "close_price": 8170,
+      "quote_date": "2026-12-18",
+      "rank": 116,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "126340",
+      "name": "비나텍",
+      "market_value": 7590,
+      "close_price": 105700,
+      "quote_date": "2026-12-18",
+      "rank": 117,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "417200",
+      "name": "LS머트리얼즈",
+      "market_value": 7482,
+      "close_price": 11060,
+      "quote_date": "2026-12-18",
+      "rank": 118,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "052400",
+      "name": "코나아이",
+      "market_value": 7420,
+      "close_price": 34800,
+      "quote_date": "2026-12-18",
+      "rank": 119,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "388720",
+      "name": "유일로보틱스",
+      "market_value": 7340,
+      "close_price": 62300,
+      "quote_date": "2026-12-18",
+      "rank": 120,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "445680",
+      "name": "큐리옥스바이오시스템즈",
+      "market_value": 7338,
+      "close_price": 42550,
+      "quote_date": "2026-12-18",
+      "rank": 121,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "101490",
+      "name": "에스앤에스텍",
+      "market_value": 7324,
+      "close_price": 34350,
+      "quote_date": "2026-12-18",
+      "rank": 122,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "171090",
+      "name": "선익시스템",
+      "market_value": 7292,
+      "close_price": 72000,
+      "quote_date": "2026-12-18",
+      "rank": 123,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "053610",
+      "name": "프로텍",
+      "market_value": 7164,
+      "close_price": 79600,
+      "quote_date": "2026-12-18",
+      "rank": 124,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "031330",
+      "name": "에스에이엠티",
+      "market_value": 7060,
+      "close_price": 7060,
+      "quote_date": "2026-12-18",
+      "rank": 125,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "122640",
+      "name": "예스티",
+      "market_value": 6939,
+      "close_price": 32050,
+      "quote_date": "2026-12-18",
+      "rank": 126,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "358570",
+      "name": "지아이이노베이션",
+      "market_value": 6871,
+      "close_price": 10650,
+      "quote_date": "2026-12-18",
+      "rank": 127,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "074600",
+      "name": "원익QnC",
+      "market_value": 6822,
+      "close_price": 25950,
+      "quote_date": "2026-12-18",
+      "rank": 128,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "041960",
+      "name": "코미팜",
+      "market_value": 6805,
+      "close_price": 9120,
+      "quote_date": "2026-12-18",
+      "rank": 129,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "189300",
+      "name": "인텔리안테크",
+      "market_value": 6604,
+      "close_price": 61500,
+      "quote_date": "2026-12-18",
+      "rank": 130,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "090360",
+      "name": "로보스타",
+      "market_value": 6533,
+      "close_price": 67000,
+      "quote_date": "2026-12-18",
+      "rank": 131,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "079940",
+      "name": "가비아",
+      "market_value": 6516,
+      "close_price": 48550,
+      "quote_date": "2026-12-18",
+      "rank": 132,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "327260",
+      "name": "RF머트리얼즈",
+      "market_value": 6457,
+      "close_price": 35900,
+      "quote_date": "2026-12-18",
+      "rank": 133,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "0158S0",
+      "name": "엘리스",
+      "market_value": 6388,
+      "close_price": 57400,
+      "quote_date": "2026-12-18",
+      "rank": 134,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "048410",
+      "name": "현대바이오",
+      "market_value": 6369,
+      "close_price": 6600,
+      "quote_date": "2026-12-18",
+      "rank": 135,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "137400",
+      "name": "피엔티",
+      "market_value": 6361,
+      "close_price": 26850,
+      "quote_date": "2026-12-18",
+      "rank": 136,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "490470",
+      "name": "세미파이브",
+      "market_value": 6329,
+      "close_price": 18440,
+      "quote_date": "2026-12-18",
+      "rank": 137,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "023160",
+      "name": "태광",
+      "market_value": 6314,
+      "close_price": 24800,
+      "quote_date": "2026-12-18",
+      "rank": 138,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "036810",
+      "name": "에프에스티",
+      "market_value": 6311,
+      "close_price": 29150,
+      "quote_date": "2026-12-18",
+      "rank": 139,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "038500",
+      "name": "삼표시멘트",
+      "market_value": 6259,
+      "close_price": 5800,
+      "quote_date": "2026-12-18",
+      "rank": 140,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "050890",
+      "name": "쏠리드",
+      "market_value": 6258,
+      "close_price": 10300,
+      "quote_date": "2026-12-18",
+      "rank": 141,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "033100",
+      "name": "제룡전기",
+      "market_value": 6208,
+      "close_price": 38650,
+      "quote_date": "2026-12-18",
+      "rank": 142,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "161580",
+      "name": "필옵틱스",
+      "market_value": 6084,
+      "close_price": 25950,
+      "quote_date": "2026-12-18",
+      "rank": 143,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "006730",
+      "name": "서부T&D",
+      "market_value": 6055,
+      "close_price": 9420,
+      "quote_date": "2026-12-18",
+      "rank": 144,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "041830",
+      "name": "인바디",
+      "market_value": 6053,
+      "close_price": 44900,
+      "quote_date": "2026-12-18",
+      "rank": 145,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "253590",
+      "name": "네오셈",
+      "market_value": 5984,
+      "close_price": 13640,
+      "quote_date": "2026-12-18",
+      "rank": 146,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "476060",
+      "name": "온코닉테라퓨틱스",
+      "market_value": 5962,
+      "close_price": 13130,
+      "quote_date": "2026-12-18",
+      "rank": 147,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "033790",
+      "name": "피노",
+      "market_value": 5952,
+      "close_price": 6920,
+      "quote_date": "2026-12-18",
+      "rank": 148,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "086900",
+      "name": "메디톡스",
+      "market_value": 5919,
+      "close_price": 81100,
+      "quote_date": "2026-12-18",
+      "rank": 149,
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "code": "102710",
+      "name": "이엔에프테크놀로지",
+      "market_value": 5901,
+      "close_price": 41300,
+      "quote_date": "2026-12-18",
+      "rank": 150,
+      "snapshot_date": "2026-12-18"
+    }
+  ]
+}

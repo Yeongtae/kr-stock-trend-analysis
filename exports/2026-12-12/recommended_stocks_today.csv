@@ -1,0 +1,4 @@
+﻿recommendation_rank,universe,name,score,weekly_return_pct,signal_return_pct,distance_pct,distance_change_3d,cross_date,turnover_ratio,foreign_flow_eok,institution_flow_eok,combined_flow_eok,code,stage,pullback_quality,flow_period,flow_start_date
+1,KOSDAQ150,하이젠알앤엠,80,39.73,20.0,41.3,35.74,,1.93,2.0,63.9,65.9,160190,강한 돌파 추세,,daily,2026-12-11
+2,KOSDAQ150,로보티즈,75,8.42,3.86,10.88,6.64,,0.8,24.6,337.7,362.3,108490,강한 돌파 추세,,daily,2026-12-11
+3,KOSDAQ150,RFHIC,70,5.79,5.79,27.01,-7.97,,1.17,-47.0,263.5,216.5,218410,강한 돌파 추세,,daily,2026-12-11
