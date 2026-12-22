@@ -1,0 +1,35 @@
+{
+  "kind": "naver_market_cap",
+  "request_date": "2026-12-22",
+  "market_data_date": "2026-12-22",
+  "snapshot_dates": {
+    "KOSPI200": "2026-12-22",
+    "KOSDAQ150": "2026-12-22"
+  },
+  "market_cap_unit": "KRW million",
+  "universe_sizes": {
+    "KOSPI200": 200,
+    "KOSDAQ150": 150
+  },
+  "sources": {
+    "KOSPI200": {
+      "market": "KOSPI",
+      "source_url": "https://m.stock.naver.com/api/stocks/marketValue/KOSPI",
+      "total_rows_received": 219,
+      "market_statuses": [
+        "PREOPEN"
+      ],
+      "market_data_date": "2026-12-22"
+    },
+    "KOSDAQ150": {
+      "market": "KOSDAQ",
+      "source_url": "https://m.stock.naver.com/api/stocks/marketValue/KOSDAQ",
+      "total_rows_received": 200,
+      "market_statuses": [
+        "PREOPEN"
+      ],
+      "market_data_date": "2026-12-22"
+    }
+  },
+  "cache_reused": false
+}
