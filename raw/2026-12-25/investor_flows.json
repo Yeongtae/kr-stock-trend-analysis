@@ -8842,7 +8842,7 @@
         "NETBID_TRDVAL": "-143,846,707,000"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:06"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:14"
   },
   "daily_KOSPI_institution": {
     "output": [
@@ -17447,7 +17447,7 @@
         "NETBID_TRDVAL": "-45,155,627,250"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:06"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:14"
   },
   "daily_KOSDAQ_foreign": {
     "output": [
@@ -34902,7 +34902,7 @@
         "NETBID_TRDVAL": "-14,326,157,050"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:06"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:14"
   },
   "daily_KOSDAQ_institution": {
     "output": [
@@ -50207,7 +50207,7 @@
         "NETBID_TRDVAL": "-22,040,424,960"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:07"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:15"
   },
   "weekly_KOSPI_foreign": {
     "output": [
@@ -59112,7 +59112,7 @@
         "NETBID_TRDVAL": "-764,224,243,950"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:07"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:15"
   },
   "weekly_KOSPI_institution": {
     "output": [
@@ -67907,7 +67907,7 @@
         "NETBID_TRDVAL": "-279,484,615,000"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:07"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:15"
   },
   "weekly_KOSDAQ_foreign": {
     "output": [
@@ -85402,7 +85402,7 @@
         "NETBID_TRDVAL": "-28,477,319,525"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:08"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:16"
   },
   "weekly_KOSDAQ_institution": {
     "output": [
@@ -102097,7 +102097,7 @@
         "NETBID_TRDVAL": "-52,733,899,500"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:08"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:16"
   },
   "recent2_KOSPI_foreign": {
     "output": [
@@ -110972,7 +110972,7 @@
         "NETBID_TRDVAL": "-240,668,489,750"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:08"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:17"
   },
   "recent2_KOSPI_institution": {
     "output": [
@@ -119657,7 +119657,7 @@
         "NETBID_TRDVAL": "-115,319,981,250"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:09"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:17"
   },
   "recent2_KOSDAQ_foreign": {
     "output": [
@@ -137142,7 +137142,7 @@
         "NETBID_TRDVAL": "-28,390,231,950"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:09"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:17"
   },
   "recent2_KOSDAQ_institution": {
     "output": [
@@ -153177,7 +153177,7 @@
         "NETBID_TRDVAL": "-25,711,903,915"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:09"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:18"
   },
   "recent3_KOSPI_foreign": {
     "output": [
@@ -162062,7 +162062,7 @@
         "NETBID_TRDVAL": "-468,765,241,150"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:10"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:18"
   },
   "recent3_KOSPI_institution": {
     "output": [
@@ -170787,7 +170787,7 @@
         "NETBID_TRDVAL": "-222,903,709,000"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:10"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:18"
   },
   "recent3_KOSDAQ_foreign": {
     "output": [
@@ -188282,7 +188282,7 @@
         "NETBID_TRDVAL": "-29,311,797,850"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:10"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:19"
   },
   "recent3_KOSDAQ_institution": {
     "output": [
@@ -204637,6 +204637,6 @@
         "NETBID_TRDVAL": "-25,711,903,915"
       }
     ],
-    "CURRENT_DATETIME": "2026.12.25 AM 07:56:11"
+    "CURRENT_DATETIME": "2026.12.25 PM 07:58:19"
   }
 }
