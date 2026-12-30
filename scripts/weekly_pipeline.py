@@ -10,23 +10,23 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
-import html
 import json
 import re
 import sqlite3
-import subprocess
-import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import closing
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+if __package__:
+    from .analyze_ma60 import publish_analysis
+else:
+    from analyze_ma60 import publish_analysis
+
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW_DIR = ROOT / "raw"
-REPORT_DIR = ROOT / "reports"
-EXPORT_DIR = ROOT / "exports"
-DB_PATH = ROOT / "stock_history.db"
 SCHEMA_PATH = ROOT / "schema.sql"
 UA = "Mozilla/5.0 (Codex weekly stock history)"
 MARKET_CAP_UNIVERSES = {
@@ -187,8 +187,8 @@ def write_json_atomic(path: Path, payload) -> None:
     temporary_path.replace(path)
 
 
-def load_constituents(end_date: dt.date) -> tuple[dict[str, list[dict]], dict]:
-    raw_dir = RAW_DIR / end_date.isoformat()
+def load_constituents(end_date: dt.date, root: Path = ROOT) -> tuple[dict[str, list[dict]], dict]:
+    raw_dir = root / "raw" / end_date.isoformat()
     constituents_path = raw_dir / "constituents.json"
     source_path = raw_dir / "constituent_source.json"
     if constituents_path.exists() and source_path.exists():
@@ -418,18 +418,6 @@ def flow_rankings(flow_rows):
     return results
 
 
-def ensure_dirs(end_date: str):
-    raw_dir = RAW_DIR / end_date
-    report_dir = REPORT_DIR / end_date
-    export_dir = EXPORT_DIR / end_date
-    for directory in (raw_dir, report_dir, export_dir):
-        directory.mkdir(parents=True, exist_ok=True)
-    # ZIP bundles and the old recent-2 chart were temporary/duplicate outputs.
-    (REPORT_DIR / f"{end_date}.zip").unlink(missing_ok=True)
-    (report_dir / "investor-flow-chart.html").unlink(missing_ok=True)
-    return raw_dir, report_dir, export_dir
-
-
 def write_csv(path: Path, rows: list[dict]):
     if not rows:
         path.write_text("", encoding="utf-8-sig")
@@ -440,40 +428,8 @@ def write_csv(path: Path, rows: list[dict]):
         writer.writerows(rows)
 
 
-def money_eok(value: int) -> str:
-    return f"{value / 100_000_000:+,.1f}억"
-
-
-def make_flow_html(flow_rank_rows: list[dict], title: str, subtitle: str = "순매수 거래대금 · 단위: 억원") -> str:
-    groups = {}
-    for row in flow_rank_rows:
-        key = (row["universe"], row["investor"], row["direction"])
-        groups.setdefault(key, []).append(row)
-    cards = []
-    for (universe, investor, direction), rows in groups.items():
-        universe_label = {"KOSPI200": "코스피200", "KOSDAQ150": "코스닥150"}.get(universe, universe)
-        investor_label = {"foreign": "외국인", "institution": "기관"}.get(investor, investor)
-        max_abs = max(abs(row["net_value"]) for row in rows) or 1
-        bars = []
-        for index, row in enumerate(rows, 1):
-            width = abs(row["net_value"]) / max_abs * 100
-            color = "#168a63" if direction == "buy" else "#d94d5c"
-            bars.append(
-                f"<div class='row'><span class='name'>{index}. {html.escape(row['name'])}</span>"
-                f"<span class='track'><i style='width:{width:.2f}%;background:{color}'></i></span>"
-                f"<span class='value'>{money_eok(row['net_value'])}</span></div>"
-            )
-        cards.append(
-            f"<section class='card'><h2>{html.escape(universe_label)} · {html.escape(investor_label)} · "
-            f"{'순매수' if direction == 'buy' else '순매도'} TOP15</h2>{''.join(bars)}</section>"
-        )
-    return f"""<!doctype html><html lang='ko'><meta charset='utf-8'><title>{html.escape(title)}</title>
-<style>body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:24px;color:#20242a;background:#f7f8fa}}h1{{margin:0 0 6px}}.sub{{color:#69727d;margin:0 0 18px}}.grid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}.card{{background:white;border:1px solid #e1e5ea;border-radius:10px;padding:14px 16px}}h2{{font-size:16px;margin:0 0 10px}}.row{{display:grid;grid-template-columns:175px 1fr 78px;gap:8px;align-items:center;height:24px;font-size:12px}}.name{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}.track{{height:11px;background:#eef1f4;border-radius:4px;overflow:hidden}}.track i{{display:block;height:100%;border-radius:4px}}.value{{text-align:right;font-variant-numeric:tabular-nums;color:#525b66}}@media(max-width:900px){{.grid{{grid-template-columns:1fr}}}}</style>
-<h1>{html.escape(title)}</h1><p class='sub'>{html.escape(subtitle)}</p><main class='grid'>{''.join(cards)}</main></html>"""
-
-
-def create_db(run_id, generated_at, end_date, week_start, week_end_trade, recent2_start, universes, prices, returns, flows, flow_ranks, source_note):
-    connection = sqlite3.connect(DB_PATH)
+def create_db(db_path, run_id, generated_at, end_date, week_start, week_end_trade, recent2_start, universes, prices, returns, flows, flow_ranks, source_note):
+    connection = sqlite3.connect(db_path)
     connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
     connection.execute("DELETE FROM return_rankings WHERE run_id = ?", (run_id,))
     connection.execute("DELETE FROM investor_flows WHERE run_id = ?", (run_id,))
@@ -513,17 +469,16 @@ def create_db(run_id, generated_at, end_date, week_start, week_end_trade, recent
     connection.close()
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--end-date", help="마지막 거래일, YYYY-MM-DD")
-    args = parser.parse_args()
-    end_date = dt.date.fromisoformat(args.end_date) if args.end_date else dt.date.today()
+def run_pipeline(end_date, root, preview=False):
     week_start = end_date - dt.timedelta(days=end_date.weekday())
     generated_at = dt.datetime.now(dt.timezone.utc).isoformat()
     run_id = end_date.isoformat()
-    raw_dir, report_dir, export_dir = ensure_dirs(run_id)
+    raw_dir = root / "raw" / run_id
+    export_dir = root / "exports" / run_id
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    export_dir.mkdir(parents=True, exist_ok=True)
 
-    universes, constituent_source = load_constituents(end_date)
+    universes, constituent_source = load_constituents(end_date, root)
     all_codes = sorted({row["code"] for row in universes["KOSPI200"] + universes["KOSDAQ150"]})
     prices, price_errors = fetch_prices(all_codes, week_start, end_date)
 
@@ -583,47 +538,43 @@ def main():
     write_csv(export_dir / "return_rankings.csv", returns)
     write_csv(export_dir / "investor_flows.csv", flow_rows)
     write_csv(export_dir / "flow_rankings.csv", flow_ranks)
-    report_title = f"주식 동향 {end_date.isoformat()}"
-    daily_source = f"KRX 기준 당일 ({flow_end_date.isoformat()}) · 전체 구성종목 수급"
-    daily_html = make_flow_html(
-        [row for row in flow_ranks if row["period_type"] == "daily"],
-        report_title + " · 당일 수급",
-        f"{daily_source} · 순매수 거래대금 · 단위: 억원",
-    )
-    (report_dir / "daily-summary.html").write_text(daily_html, encoding="utf-8")
-    recent3_html = make_flow_html(
-        [row for row in flow_ranks if row["period_type"] == "recent3"],
-        report_title + " · 최근 3거래일 수급",
-        f"KRX 기준 최근 3거래일 ({recent3_start_date.isoformat()}~{flow_end_date.isoformat()}) · 순매수 거래대금 · 단위: 억원",
-    )
-    (report_dir / "recent3-summary.html").write_text(recent3_html, encoding="utf-8")
-    summary_html = make_flow_html(
-        [row for row in flow_ranks if row["period_type"] == "weekly"],
-        report_title + " · 최근 5거래일 수급",
-        f"KRX 기준 최근 5거래일 ({recent5_start_date.isoformat()}~{flow_end_date.isoformat()}) · 순매수 거래대금 · 단위: 억원",
-    )
-    (report_dir / "five-day-summary.html").write_text(summary_html, encoding="utf-8")
-    (report_dir / "weekly-summary.html").unlink(missing_ok=True)
+    create_db(root / "stock_history.db", run_id, generated_at, end_date, week_start,
+              week_end_trade, recent2_start_date.isoformat(), universes, prices,
+              returns, flow_rows, flow_ranks, source_note)
+    page = publish_analysis(root, run_id, preview=preview)
+    print(json.dumps({"run_id": run_id, "price_rows": sum(map(len, prices.values())),
+                      "price_errors": len(price_errors), "return_rows": len(returns),
+                      "flow_rows": len(flow_rows), "constituent_source": constituent_source,
+                      "ma60_analysis": "done"}, ensure_ascii=False))
+    return page
 
-    create_db(run_id, generated_at, end_date, week_start, week_end_trade, recent2_start_date.isoformat(), universes, prices, returns, flow_rows, flow_ranks, source_note)
-    analysis_script = ROOT / "scripts" / "analyze_ma60.py"
-    for flow_period, output_suffix in (("daily", "today"), ("recent3", "recent3")):
-        subprocess.run(
-            [sys.executable, str(analysis_script), "--run-id", run_id, "--flow-period", flow_period, "--output-suffix", output_suffix],
-            check=True,
-        )
-    snapshot_dates_label = ", ".join(sorted(set(constituent_source.get("snapshot_dates", {}).values())))
-    pair_index = f"""<!doctype html><html lang='ko'><meta charset='utf-8'><title>오늘·최근 3거래일 리포트 묶음</title>
-<style>body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:28px;background:#f7f8fa;color:#20242a}}main{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}}section{{background:white;padding:18px;border:1px solid #e1e5ea;border-radius:12px}}h1{{margin-bottom:6px}}p{{color:#69727d}}a{{display:block;margin:12px 0;color:#1769aa}}</style>
-<h1>수급·돌파 후보 리포트 ({end_date.isoformat()})</h1><p>당일 기준과 최근 3거래일 기준으로 나눈 두 묶음</p>
-<p>종목 유니버스: {html.escape(universe_method)} · 출처: {html.escape(constituent_source['kind'])} · 기준일:
-{html.escape(constituent_source.get('market_data_date', snapshot_dates_label))}
-· 상세: raw/{run_id}/constituent_source.json</p><main>
-<section><h2>당일 데이터</h2><a href='daily-summary.html'>당일 수급 리포트</a><a href='recommended-stocks-today.html'>당일 추천종목</a></section>
-<section><h2>최근 3거래일 데이터</h2><a href='recent3-summary.html'>최근 3거래일 수급 리포트 (KRX exact window)</a><a href='ma60-candidates.html'>60일선 후보</a><a href='recommended-stocks.html'>추천종목</a></section>
-</main></html>"""
-    (report_dir / "report-pairs.html").write_text(pair_index, encoding="utf-8")
-    print(json.dumps({"run_id": run_id, "db": str(DB_PATH), "price_rows": sum(len(rows) for rows in prices.values()), "price_errors": len(price_errors), "return_rows": len(returns), "flow_rows": len(flow_rows), "flow_sources": flow_sources, "constituent_source": constituent_source, "ma60_analysis": "done", "report_dir": str(report_dir)}, ensure_ascii=False))
+
+def morning_preview(end_date, root=ROOT):
+    # Keep pre-open snapshots, temporary CSVs and DB writes out of the closing run.
+    with tempfile.TemporaryDirectory(prefix="stock-morning-") as folder:
+        scratch = Path(folder)
+        db = root / "stock_history.db"
+        if db.exists():
+            with closing(sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)) as src, \
+                    closing(sqlite3.connect(scratch / db.name)) as dst:
+                src.backup(dst)
+        page = run_pipeline(end_date, scratch, preview=True)
+        target = root / ".morning" / "index.html"
+        target.parent.mkdir(exist_ok=True)
+        temp = target.with_suffix(".tmp")
+        temp.write_bytes(page.read_bytes())
+        temp.replace(target)
+        return target
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--end-date", help="실행일 YYYY-MM-DD")
+    parser.add_argument("--preview", action="store_true", help="오전 확인용으로 별도 실행")
+    args = parser.parse_args()
+    day = dt.date.fromisoformat(args.end_date) if args.end_date else dt.date.today()
+    page = morning_preview(day) if args.preview else run_pipeline(day, ROOT)
+    print(f"report={page}")
 
 
 if __name__ == "__main__":

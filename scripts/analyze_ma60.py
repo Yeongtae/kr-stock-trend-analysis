@@ -5,15 +5,18 @@ from __future__ import annotations
 
 import argparse
 import csv
-import html
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
+
+if __package__:
+    from .daily_report import render
+else:
+    from daily_report import render
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = ROOT / "stock_history.db"
-EXPORT_DIR = ROOT / "exports"
 RECOMMENDATION_MIN_COMBINED_FLOW = 5_000_000_000  # 50억원
 
 
@@ -21,35 +24,14 @@ def clamp(value: float, low: float, high: float) -> float:
     return max(low, min(high, value))
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--run-id", default=None)
-    parser.add_argument("--flow-period", choices=("daily", "recent3"), default="recent3")
-    parser.add_argument("--output-suffix", default=None)
-    args = parser.parse_args()
-    flow_period = args.flow_period
-    output_suffix = args.output_suffix or ("today" if flow_period == "daily" else "recent3")
-
-    con = sqlite3.connect(DB_PATH)
-    con.row_factory = sqlite3.Row
-    con.executescript((ROOT / "schema.sql").read_text(encoding="utf-8"))
-    try:
-        con.execute("ALTER TABLE ma60_candidates ADD COLUMN today_return_pct REAL")
-    except sqlite3.OperationalError:
-        pass
-    run = con.execute(
-        "SELECT * FROM runs WHERE run_id = COALESCE(?, (SELECT MAX(run_id) FROM runs))",
-        (args.run_id,),
-    ).fetchone()
-    if not run:
-        raise SystemExit("분석할 run이 없습니다.")
+def analyze_period(con, root, run, flow_period):
     run_id = run["run_id"]
-    end_date = run["end_date"]
+    end_date = run["week_end_trade"] or run["end_date"]
     week_start = run["week_start"]
     recent2_start = run["recent2_start"]
 
     members = {}
-    constituent_file = ROOT / "raw" / run_id / "constituents.json"
+    constituent_file = root / "raw" / run_id / "constituents.json"
     if constituent_file.exists():
         run_universes = json.loads(constituent_file.read_text(encoding="utf-8"))
         for universe, rows in run_universes.items():
@@ -62,13 +44,15 @@ def main() -> None:
 
     prices = {}
     for row in con.execute(
-        "SELECT code, trade_date, open, close, volume FROM daily_prices ORDER BY code, trade_date"
+        "SELECT code, trade_date, open, close, volume FROM daily_prices WHERE trade_date <= ? ORDER BY code, trade_date", (end_date,)
     ):
         prices.setdefault(row["code"], []).append(dict(row))
     available_price_dates = sorted(
         {row["trade_date"] for rows in prices.values() for row in rows if row["trade_date"] <= end_date}
     )
-    price_as_of = available_price_dates[-1] if available_price_dates else end_date
+    if len(available_price_dates) < 3:
+        raise ValueError("60일선 분석에 필요한 거래일 자료가 부족합니다.")
+    price_as_of = available_price_dates[-1]
 
     flows = {}
     for row in con.execute(
@@ -78,10 +62,7 @@ def main() -> None:
     ):
         flows[(row["code"], row["period_type"], row["investor"])] = row["net_value"] or 0
 
-    available_trade_dates = sorted(
-        {row["trade_date"] for rows in prices.values() for row in rows if row["trade_date"] <= end_date}
-    )
-    flow_start_date = available_trade_dates[-1] if flow_period == "daily" else available_trade_dates[-3]
+    flow_start_date = available_price_dates[-1 if flow_period == "daily" else -3]
 
     universe_period_returns = {}
     for universe in ("KOSPI200", "KOSDAQ150"):
@@ -314,142 +295,74 @@ def main() -> None:
                 for item in candidates
             ],
         )
-    con.commit()
-    report_dir = ROOT / "reports" / run_id
-    export_dir = EXPORT_DIR / run_id
-    report_dir.mkdir(parents=True, exist_ok=True)
-    export_dir.mkdir(parents=True, exist_ok=True)
-    for stale_name in (
-        "weekly-summary.html",
-        "ma60-candidates-today.html", "ma60-candidates-recent3.html",
-        "ma60-strong-breakouts.html",
-        "ma60-strong-breakouts-today.html", "ma60-strong-breakouts-recent3.html",
-        "recommended-stocks-recent3.html",
-        "ma60_candidates_recent3.csv", "ma60_strong_breakouts_recent3.csv",
-        "recommended_stocks_recent3.csv",
-    ):
-        (report_dir / stale_name).unlink(missing_ok=True)
-        (export_dir / stale_name).unlink(missing_ok=True)
+    rank = 0
+    strong = 0
+    for item in candidates:
+        net = item["foreign_flow_value"] + item["institution_flow_value"]
+        item["combined_flow_eok"] = round(net / 100_000_000, 1)
+        item["recommendation_rank"] = ""
+        if item["stage"] == "강한 돌파 추세":
+            strong += 1
+            if net >= RECOMMENDATION_MIN_COMBINED_FLOW:
+                rank += 1
+                item["recommendation_rank"] = rank
+    print(f"run={run_id} price_as_of={price_as_of} flow_period={flow_period} "
+          f"candidates={len(candidates)} strong={strong} recommendations={rank}")
+    return candidates
 
-    strong_candidates = [item for item in candidates if item["stage"] == "강한 돌파 추세"]
-    signal_label = "당일" if flow_period == "daily" else "최근 3거래일"
-    report_suffix = "당일 수급" if flow_period == "daily" else "최근 3거래일 수급"
-    recommendations = []
-    qualifying_recommendations = [
-        item
-        for item in strong_candidates
-        if item["foreign_flow_value"] + item["institution_flow_value"]
-        >= RECOMMENDATION_MIN_COMBINED_FLOW
-    ]
-    for recommendation_rank, item in enumerate(qualifying_recommendations, 1):
-        recommendation = dict(item)
-        recommendation["combined_flow_eok"] = round(
-            (item["foreign_flow_value"] + item["institution_flow_value"]) / 100_000_000, 1
-        )
-        recommendation["recommendation_rank"] = recommendation_rank
-        recommendations.append(recommendation)
-    table_style = (
-        "<style>body{font-family:system-ui;margin:24px;color:#20242a}table{border-collapse:collapse;font-size:13px;min-width:1050px}"
-        "th,td{padding:7px 9px;border:1px solid #ddd;text-align:right;white-space:nowrap}th{background:#f1f3f5}"
-        "td:nth-child(1),td:nth-child(2){text-align:left}.table-wrap{overflow-x:auto}</style>"
-    )
 
-    def write_csv_report(path: Path, items: list[dict], fieldnames: list[str] | None = None) -> None:
-        with path.open("w", newline="", encoding="utf-8-sig") as handle:
-            columns = fieldnames or (list(items[0].keys()) if items else ["name"])
-            writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")
-            writer.writeheader()
+# A header must be available even when neither period has any candidates.
+COLUMNS = (
+    "flow_period flow_start_date recommendation_rank universe code name score stage "
+    "pullback_quality current_close ma60 slope20_pct distance_pct distance_change_3d "
+    "pullback_from_high_pct cross_date last_cross_date days_since_cross held3 turnover_ratio "
+    "weekly_return_pct today_return_pct signal_return_pct foreign_flow_eok institution_flow_eok "
+    "combined_flow_eok foreign_flow_value institution_flow_value foreign_week_eok "
+    "institution_week_eok foreign_recent2_eok institution_recent2_eok foreign_week_value "
+    "institution_week_value foreign_recent2_value institution_recent2_value"
+).split()
+
+
+def publish_analysis(root, run_id, preview=False):
+    with closing(sqlite3.connect(root / "stock_history.db")) as con, con:
+        con.row_factory = sqlite3.Row
+        con.executescript((ROOT / "schema.sql").read_text(encoding="utf-8"))
+        if "today_return_pct" not in {row[1] for row in con.execute("PRAGMA table_info(ma60_candidates)")}:
+            con.execute("ALTER TABLE ma60_candidates ADD COLUMN today_return_pct REAL")
+        run = con.execute("SELECT * FROM runs WHERE run_id = COALESCE(?, (SELECT MAX(run_id) FROM runs))",
+                          (run_id,)).fetchone()
+        if not run:
+            raise ValueError("분석할 run이 없습니다.")
+        run_id = run["run_id"]
+        periods = {key: analyze_period(con, root, run, key) for key in ("daily", "recent3")}
+        flow_ranks = con.execute("SELECT * FROM flow_rankings WHERE run_id = ? ORDER BY rank",
+                                 (run_id,)).fetchall()
+        dates = [row[0] for row in con.execute(
+            "SELECT DISTINCT trade_date FROM daily_prices WHERE trade_date <= ? ORDER BY trade_date DESC LIMIT 5",
+            (run["week_end_trade"] or run["end_date"],))]
+        source = root / "raw" / run_id / "constituent_source.json"
+        metadata = json.loads(source.read_text(encoding="utf-8")) if source.exists() else {}
+        page = render(run_id, dates, periods, flow_ranks, metadata, preview)
+
+    report = root / "reports" / run_id / "index.html"
+    export = root / "exports" / run_id / "ma60_candidates.csv"
+    for path in (report, export):
+        path.parent.mkdir(parents=True, exist_ok=True)
+    with export.with_suffix(".tmp").open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=COLUMNS)
+        writer.writeheader()
+        for items in periods.values():
             writer.writerows(items)
-
-    def write_html_report(path: Path, title: str, subtitle: str, items: list[dict], columns: list[tuple[str, str]]) -> None:
-        head = "".join(f"<th>{html.escape(label)}</th>" for label, _ in columns)
-        body = "".join(
-            "<tr>" + "".join(f"<td>{html.escape(str(item[key]))}</td>" for _, key in columns) + "</tr>"
-            for item in items
-        )
-        path.write_text(
-            "<!doctype html><html lang='ko'><meta charset='utf-8'><title>" + html.escape(title) + "</title>"
-            + table_style + "<h1>" + html.escape(title) + "</h1><p>" + html.escape(subtitle)
-            + "</p><div class='table-wrap'><table><thead><tr>" + head + "</tr></thead><tbody>"
-            + body + "</tbody></table></div></html>",
-            encoding="utf-8",
-        )
-
-    all_columns = [
-        ("시장", "universe"), ("종목", "name"), ("점수", "score"), ("단계", "stage"),
-        ("눌림목 질", "pullback_quality"), ("현재가-60선(%)", "distance_pct"),
-        ("주간수익률(%)", "weekly_return_pct"), (f"{signal_label}수익률(%)", "signal_return_pct"),
-        ("오늘수익률(%)", "today_return_pct"), ("3일 거리변화(%p)", "distance_change_3d"),
-        ("돌파일", "cross_date"), ("3일 유지", "held3"), ("거래대금비", "turnover_ratio"),
-        (f"외국인 {signal_label}(억)", "foreign_flow_eok"),
-        (f"기관 {signal_label}(억)", "institution_flow_eok"),
-    ]
-    strong_columns = [
-        ("시장", "universe"), ("종목", "name"), ("점수", "score"),
-        ("주간수익률(%)", "weekly_return_pct"), (f"{signal_label}수익률(%)", "signal_return_pct"),
-        ("현재가-60선(%)", "distance_pct"), ("3일 거리변화(%p)", "distance_change_3d"),
-        ("돌파일", "cross_date"), ("거래대금비", "turnover_ratio"),
-        (f"외국인 {signal_label}(억)", "foreign_flow_eok"),
-        (f"기관 {signal_label}(억)", "institution_flow_eok"),
-    ]
-    recommendation_columns = [
-        ("추천순위", "recommendation_rank"),
-        *strong_columns,
-        ("외국인·기관 합산(억)", "combined_flow_eok"),
-    ]
-    recommendation_fields = [key for _, key in recommendation_columns] + [
-        "code", "stage", "pullback_quality", "flow_period", "flow_start_date",
-    ]
-    subtitle = (
-        f"가격 기준일 {price_as_of} · 최근 3거래일 이격 변화 · {report_suffix} 기준 수급 확인 · "
-        "60일선 아래 종목 제외 · 거래대금 단위: 억원"
-    )
-    source_path = ROOT / "raw" / run_id / "constituent_source.json"
-    if source_path.exists():
-        source = json.loads(source_path.read_text(encoding="utf-8"))
-        if source.get("kind") == "cached":
-            dates = ", ".join(sorted(set(source.get("snapshot_dates", {}).values())))
-            subtitle += f" · 구성종목 재사용: 직접 수집 {source['collected_date']}, 원본 기준 {dates}"
-    if flow_period == "recent3":
-        candidate_csv = report_dir / "ma60_candidates.csv"
-        strong_csv = report_dir / "ma60_strong_breakouts.csv"
-        candidate_html = report_dir / "ma60-candidates.html"
-        recommendation_csv = report_dir / "recommended_stocks.csv"
-        recommendation_html = report_dir / "recommended-stocks.html"
-        export_recommendation_csv = export_dir / "recommended_stocks.csv"
-    else:
-        candidate_csv = report_dir / "ma60_candidates_today.csv"
-        strong_csv = report_dir / "ma60_strong_breakouts_today.csv"
-        candidate_html = None
-        recommendation_csv = report_dir / "recommended_stocks_today.csv"
-        recommendation_html = report_dir / "recommended-stocks-today.html"
-        export_recommendation_csv = export_dir / "recommended_stocks_today.csv"
-    write_csv_report(candidate_csv, candidates)
-    write_csv_report(strong_csv, strong_candidates)
-    write_csv_report(recommendation_csv, recommendations, recommendation_fields)
-    write_csv_report(export_recommendation_csv, recommendations, recommendation_fields)
-    if flow_period == "recent3":
-        write_html_report(
-            candidate_html,
-            f"60일선 위치·돌파단계 후보 · {report_suffix} 기준 ({run_id}, 가격 기준일 {price_as_of})",
-            subtitle,
-            candidates[:20],
-            all_columns,
-        )
-    write_html_report(
-        recommendation_html,
-        f"추천종목 · {report_suffix} 기준 ({run_id}, 가격 기준일 {price_as_of})",
-        subtitle + " · 추천종목 = 강한 돌파 추세 + 외국인·기관 합산 순매수 50억원 이상",
-        recommendations,
-        recommendation_columns,
-    )
-    print(f"run={run_id} price_as_of={price_as_of} flow_period={flow_period} candidates={len(candidates)}")
-    print(f"strong_candidates={len(strong_candidates)}")
-    print(f"recommendations_csv={recommendation_csv}")
-    print(f"recommendations_html={recommendation_html}")
-    if candidate_html:
-        print(f"candidates_html={candidate_html}")
+    report.with_suffix(".tmp").write_text(page, encoding="utf-8")
+    export.with_suffix(".tmp").replace(export)
+    report.with_suffix(".tmp").replace(report)
+    return report
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="당일과 3거래일 후보 및 통합 보고서 재생성")
+    parser.add_argument("--run-id")
+    # Older callers may still pass these switches. Always rebuild both periods together.
+    parser.add_argument("--flow-period", choices=("daily", "recent3"), help=argparse.SUPPRESS)
+    parser.add_argument("--output-suffix", help=argparse.SUPPRESS)
+    print(publish_analysis(ROOT, parser.parse_args().run_id))
